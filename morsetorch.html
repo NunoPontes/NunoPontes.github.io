@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morse Code Flashlight and Translator for Android: Morse Torch</title>
+<meta name="description" content="Morse Torch is a flashlight and Morse code translator for Android. Send messages with light, read them with the camera or microphone, and learn Morse.">
+<link rel="canonical" href="https://nunopontes.me/morsetorch.html">
+<link rel="icon" href="morsetorch-icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morse Code Flashlight and Translator for Android: Morse Torch">
+<meta property="og:description" content="Morse Torch is a flashlight and Morse code translator for Android. Send messages with light, read them with the camera or microphone, and learn Morse.">
+<meta property="og:url" content="https://nunopontes.me/morsetorch.html">
+<meta property="og:image" content="https://nunopontes.me/morsetorch-cover.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Morse Torch", "operatingSystem": "Android 7.0 or later", "applicationCategory": "UtilitiesApplication", "description": "Morse Torch is a flashlight and Morse code translator for Android. Send messages with light, read them with the camera or microphone, and learn Morse.", "url": "https://nunopontes.me/morsetorch.html", "installUrl": "https://play.google.com/store/apps/details?id=com.kiss.morsetorch", "image": "https://nunopontes.me/morsetorch-icon-192.png", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Keep It Simple Studios"}}</script>
+<style>
+  :root { color-scheme: light dark; --bg:#f7f9fa; --fg:#16171c; --muted:#555866; --accent:#8a4b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12171c; --fg:#eceef4; --muted:#a6a9b8; --accent:#ffb547; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.2; margin:8px 0; } h2 { font-size:1.25rem; margin:2.2rem 0 .4rem; color:var(--accent); }
+  .muted { color:var(--muted); } a { color:var(--accent); }
+  .play { display:inline-block; background:#ffb547; color:#1a1400; padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+  .shots { display:flex; gap:12px; margin:24px 0; } .shots img { width:100%; min-width:0; height:auto; border-radius:14px; }
+  .videos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; } .videos figure { margin:0; }
+  video { width:100%; height:auto; border-radius:14px; background:#000; }
+  figcaption { font-size:.9rem; }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; } .gallery img { width:100%; height:auto; border-radius:10px; }
+  @media (max-width:560px) { .videos { grid-template-columns:1fr 1fr; } .gallery { grid-template-columns:1fr 1fr; } }
+</style>
+<style>
+  .tool { border:1px solid rgba(128,128,128,.35); border-radius:14px; padding:16px; margin:16px 0; }
+  .tool label { display:block; font-weight:700; margin:8px 0 4px; }
+  .tool textarea { width:100%; box-sizing:border-box; font:inherit; font-size:1.05rem; padding:10px; border-radius:10px; border:1px solid rgba(128,128,128,.5); background:transparent; color:inherit; }
+  .tool button { font:inherit; font-weight:700; margin:10px 8px 0 0; padding:8px 18px; border-radius:999px; border:1px solid var(--accent); background:transparent; color:var(--accent); cursor:pointer; }
+  table.chart { border-collapse:collapse; width:100%; } .chart td,.chart th { border:1px solid rgba(128,128,128,.35); padding:4px 10px; text-align:left; }
+  .chart td+td { font-family:ui-monospace,Menlo,monospace; font-size:1.1rem; }
+  .charts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; align-items:start; } @media (max-width:560px) { .charts { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p><img src="morsetorch-icon-192.png" width="96" height="96" alt="Morse Torch app icon" style="border-radius:20px"></p>
+<h1>Morse Torch: a Morse code flashlight and translator</h1>
+<p class="muted">An Android app by Keep It Simple Studios</p>
+<p>Type a message and your phone sends it in Morse code with the camera flash. Point your camera at a blinking light, or let the microphone listen to beeps, and the app turns them into text. It is also a simple flashlight with an SOS button.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.morsetorch&referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" target="_blank" rel="noopener">Get Morse Torch on Google Play</a></p>
+<h2>See it in action</h2>
+<div class="videos"><figure><video controls muted playsinline preload="none" width="540" height="1200" poster="morsetorch-video-send.jpg" aria-label="Sending HELLO, letter by letter"><source src="morsetorch-video-send.mp4" type="video/mp4"></video><figcaption class="muted">Sending HELLO, letter by letter</figcaption></figure><figure><video controls muted playsinline preload="none" width="540" height="1200" poster="morsetorch-video-sos.jpg" aria-label="SOS with the screen as the light. Warning: flashing light"><source src="morsetorch-video-sos.mp4" type="video/mp4"></video><figcaption class="muted">SOS with the screen as the light. Warning: flashing light</figcaption></figure><figure><video controls muted playsinline preload="none" width="540" height="1200" poster="morsetorch-video-quiz.jpg" aria-label="The practice quiz"><source src="morsetorch-video-quiz.mp4" type="video/mp4"></video><figcaption class="muted">The practice quiz</figcaption></figure></div>
+<p class="muted">The videos show the real app, recorded in an Android emulator.</p>
+<h2>Screenshots</h2>
+<div class="gallery" style="grid-template-columns:repeat(3,1fr)">
+<img src="morsetorch-shot-01.jpg" width="540" height="960" loading="lazy" alt="A HELLO message on air, with the current letter highlighted">
+<img src="morsetorch-shot-02.jpg" width="540" height="960" loading="lazy" alt="The Receive screen with the words HELLO WORLD read from a light">
+<img src="morsetorch-shot-03.jpg" width="540" height="960" loading="lazy" alt="The Morse code chart in Morse Torch">
+<img src="morsetorch-shot-04.jpg" width="540" height="960" loading="lazy" alt="The practice quiz with a correct answer">
+<img src="morsetorch-shot-05.jpg" width="540" height="960" loading="lazy" alt="The flashlight switched on, with the SOS button and brightness control">
+<img src="morsetorch-shot-06.jpg" width="540" height="960" loading="lazy" alt="A list of saved messages">
+</div>
+<p class="muted">The Receive screenshot shows the screen with sample data.</p>
+<h2 id="translator">Free Morse code translator</h2>
+<p>Type text to get Morse code, or type Morse code to get text. Separate letters with a space and words with a slash. The translator works in your browser, and nothing is sent to a server.</p>
+<div class="tool">
+<label for="txt">Text</label><textarea id="txt" rows="3" autocomplete="off">SOS</textarea>
+<label for="mrs">Morse code</label><textarea id="mrs" rows="3" autocomplete="off" spellcheck="false"></textarea>
+<button type="button" id="playBtn">Play sound</button><button type="button" id="copyBtn">Copy Morse code</button>
+</div>
+<script>
+(function () {
+  var CODES = {"A": ".-", "B": "-...", "C": "-.-.", "D": "-..", "E": ".", "F": "..-.", "G": "--.", "H": "....", "I": "..", "J": ".---", "K": "-.-", "L": ".-..", "M": "--", "N": "-.", "O": "---", "P": ".--.", "Q": "--.-", "R": ".-.", "S": "...", "T": "-", "U": "..-", "V": "...-", "W": ".--", "X": "-..-", "Y": "-.--", "Z": "--..", "0": "-----", "1": ".----", "2": "..---", "3": "...--", "4": "....-", "5": ".....", "6": "-....", "7": "--...", "8": "---..", "9": "----.", ".": ".-.-.-", ",": "--..--", "?": "..--..", "'": ".----.", "!": "-.-.--", "/": "-..-.", "(": "-.--.", ")": "-.--.-", "&": ".-...", ":": "---...", ";": "-.-.-.", "=": "-...-", "+": ".-.-.", "-": "-....-", "_": "..--.-", "\"": ".-..-.", "$": "...-..-", "@": ".--.-."};
+  var BACK = {}; for (var k in CODES) BACK[CODES[k]] = k;
+  var txt = document.getElementById('txt'), mrs = document.getElementById('mrs'), play = document.getElementById('playBtn');
+  function encode(s) {
+    return s.toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').split(/\s+/).map(function (w) {
+      return Array.from(w).map(function (c) { return CODES[c]; }).filter(Boolean).join(' ');
+    }).filter(Boolean).join(' / ');
+  }
+  function decode(s) {
+    return s.replace(/[\u2022\u00b7]/g, '.').replace(/[\u2013\u2014_]/g, '-').trim().split(/\s*[\/|]\s*/).map(function (w) {
+      return w.split(/\s+/).filter(Boolean).map(function (c) { return BACK[c] || '?'; }).join('');
+    }).join(' ');
+  }
+  txt.addEventListener('input', function () { mrs.value = encode(txt.value); });
+  mrs.addEventListener('input', function () { txt.value = decode(mrs.value); });
+  mrs.value = encode(txt.value);
+  document.getElementById('copyBtn').addEventListener('click', function () { navigator.clipboard.writeText(mrs.value); });
+  var ctx = null;
+  function stop() { if (ctx) ctx.close(); ctx = null; play.textContent = 'Play sound'; }
+  play.addEventListener('click', function () {
+    if (ctx) return stop();
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var osc = ctx.createOscillator(), gain = ctx.createGain(), unit = 0.1, t = ctx.currentTime + 0.05;
+    osc.frequency.value = 600; gain.gain.value = 0; osc.connect(gain).connect(ctx.destination);
+    Array.from(mrs.value).forEach(function (c) {
+      if (c === '.' || c === '-') { var d = c === '.' ? unit : 3 * unit; gain.gain.setValueAtTime(0.25, t); gain.gain.setValueAtTime(0, t + d); t += d + unit; }
+      else if (c === ' ') t += 2 * unit;
+      else if (c === '/') t += 2 * unit;
+    });
+    osc.onended = stop; osc.start(); osc.stop(t); play.textContent = 'Stop';
+  });
+})();
+</script>
+<h2>Guides</h2>
+<ul>
+<li><a href="morsetorch-guide.html">How to use Morse Torch</a></li>
+<li><a href="morse-code-chart.html">Morse code chart and how to signal SOS</a></li>
+</ul>
+<h2>What you can do</h2>
+<ul>
+<li>Send text as light, sound and vibration, from 5 to 40 words per minute</li>
+<li>Read Morse code from a blinking light or from beeps</li>
+<li>Learn with a chart, a quiz and Farnsworth timing</li>
+<li>Save messages, and share them as text, audio, video or a QR code</li>
+<li>Use the torch, strobe, screen colours, a Quick Settings tile and a widget</li>
+<li>Use the Wear OS app on your watch</li>
+</ul>
+<p>No account is needed. The app is free with ads, and a one-time purchase removes them. It runs on Android 7.0 or later. It is not a replacement for emergency services.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.morsetorch&referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" target="_blank" rel="noopener">Get Morse Torch on Google Play</a></p>
+<p><a href="privacypolicy_morsetorch.html">Morse Torch privacy policy</a></p>
+</main>
+</body>
+</html>
