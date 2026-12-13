@@ -80,4 +80,29 @@
   <priority>0.80</priority>
 </url>
 
+<url>
+  <loc>https://nunopontes.me/smartstudy.html</loc>
+  <lastmod>2026-12-13</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://nunopontes.me/smartstudy-guide.html</loc>
+  <lastmod>2026-12-13</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://nunopontes.me/smartstudy-anki-import.html</loc>
+  <lastmod>2026-12-13</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://nunopontes.me/smartstudy-flashcards-from-csv.html</loc>
+  <lastmod>2026-12-13</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://nunopontes.me/privacypolicy_smartStudy.html</loc>
+  <lastmod>2026-12-13</lastmod>
+  <priority>0.80</priority>
+</url>
 </urlset>

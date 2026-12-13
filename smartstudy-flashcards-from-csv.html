@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make flashcards from a CSV or spreadsheet | Smart Study</title>
+<meta name="description" content="Turn a CSV file from Google Sheets or Excel into flashcards on Android. The format and the steps.">
+<link rel="canonical" href="https://nunopontes.me/smartstudy-flashcards-from-csv.html">
+<link rel="icon" href="smartstudy-icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Make flashcards from a CSV or spreadsheet | Smart Study">
+<meta property="og:description" content="Turn a CSV file from Google Sheets or Excel into flashcards on Android. The format and the steps.">
+<meta property="og:url" content="https://nunopontes.me/smartstudy-flashcards-from-csv.html">
+<meta property="og:image" content="https://nunopontes.me/smartstudy-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+  :root { color-scheme: light dark; --bg:#f6f8fd; --fg:#161b26; --muted:#505a6e; --accent:#2f56b0; --on:#ffffff; --card:#e9eef9; --line:#d3dcef; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10131b; --fg:#e8ebf4; --muted:#a3acc0; --accent:#9db6f5; --on:#0c1a3d; --card:#1a2030; --line:#2c354b; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.2; margin:8px 0; } h2 { font-size:1.3rem; margin:2.4rem 0 .6rem; color:var(--accent); } h3 { margin:0 0 .3rem; font-size:1.1rem; }
+  .muted { color:var(--muted); } a { color:var(--accent); }
+  .play { display:inline-block; background:var(--accent); color:var(--on); padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+  img, video { max-width:100%; height:auto; border-radius:14px; }
+  img.ui, video { border:1px solid var(--line); }
+  .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0; } .shots img { width:100%; }
+  .videos { display:flex; gap:12px; margin:24px 0; } .videos figure { flex:1; min-width:0; margin:0; } .videos video { width:100%; } figcaption { color:var(--muted); font-size:.9rem; }
+  .step { display:flex; gap:20px; align-items:center; background:var(--card); border-radius:18px; padding:16px; margin:14px 0; } .step img { width:200px; flex:none; }
+  table { border-collapse:collapse; width:100%; } th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  @media (max-width:560px) { .step { flex-direction:column; } .videos { flex-direction:column; } .shots { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p><a href="smartstudy.html">Back to Smart Study</a></p>
+<h1>Make flashcards from a spreadsheet (CSV)</h1>
+<p>If you have your questions in a spreadsheet, you do not need to type them again on your phone.</p>
+<h2>Prepare the file</h2>
+<p>Put 1 card in each row. Put the question in the first column and the answer in the second column.</p>
+<table><tr><th>question</th><th>answer</th></tr><tr><td>What is the SI unit of force?</td><td>Newton</td></tr><tr><td>What is the capital of France?</td><td>Paris</td></tr></table>
+<ol><li>In Google Sheets, choose File, Download, then Comma-separated values.</li><li>In Excel, choose Save As, then CSV UTF-8.</li></ol>
+<p>Commas, semicolons and tabs all work. A first row with names such as "question,answer" or "front,back" is not imported as a card.</p>
+<h2>Import the file</h2>
+<ol><li>Send the CSV file to your phone.</li><li>In Smart Study, open the menu and tap Import cards.</li><li>Tap Choose file and select the CSV file.</li></ol>
+<p>The app skips a row that has no question or no answer. If you import from the home screen, it makes a new subject with the name of the file.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.smartstudy&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" target="_blank" rel="noopener">Get Smart Study on Google Play</a></p>
+</main>
+</body>
+</html>

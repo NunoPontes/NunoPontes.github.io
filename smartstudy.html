@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Study: Flashcards and Quiz App for Android</title>
+<meta name="description" content="Smart Study is a free flashcard and quiz app for Android, with spaced repetition and an exam planner. Import Anki decks and CSV files.">
+<link rel="canonical" href="https://nunopontes.me/smartstudy.html">
+<link rel="icon" href="smartstudy-icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Smart Study: Flashcards and Quiz App for Android">
+<meta property="og:description" content="Smart Study is a free flashcard and quiz app for Android, with spaced repetition and an exam planner. Import Anki decks and CSV files.">
+<meta property="og:url" content="https://nunopontes.me/smartstudy.html">
+<meta property="og:image" content="https://nunopontes.me/smartstudy-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Smart Study", "alternateName": "Smart Study: Flashcards & Quiz", "operatingSystem": "Android", "applicationCategory": "EducationalApplication", "description": "Smart Study is a free flashcard and quiz app for Android, with spaced repetition and an exam planner. Import Anki decks and CSV files.", "url": "https://nunopontes.me/smartstudy.html", "installUrl": "https://play.google.com/store/apps/details?id=com.kiss.smartstudy&referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding", "image": "https://nunopontes.me/smartstudy-icon-192.png", "screenshot": ["https://nunopontes.me/smartstudy-shot-01-flashcard.jpg", "https://nunopontes.me/smartstudy-shot-02-review.jpg", "https://nunopontes.me/smartstudy-shot-03-quiz-types.jpg", "https://nunopontes.me/smartstudy-shot-04-exam.jpg"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Organization", "name": "Keep It Simple Studios"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Smart Study free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is free with ads. A one-time purchase removes the ads."}}, {"@type": "Question", "name": "Can I study offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your cards stay on your phone, so you can study without a connection."}}, {"@type": "Question", "name": "Can I import my Anki decks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose an .apkg file. Each note becomes 1 card with text."}}, {"@type": "Question", "name": "Can I import from a spreadsheet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Save it as a CSV file with the question in the first column and the answer in the second column."}}, {"@type": "Question", "name": "Do I need an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no account and no sign-in."}}, {"@type": "Question", "name": "Which languages does it support?", "acceptedAnswer": {"@type": "Answer", "text": "26 languages."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Smart Study: Study with a quiz", "description": "Open a subject, tap play, and answer each card.", "thumbnailUrl": "https://nunopontes.me/smartstudy-video-quiz.jpg", "contentUrl": "https://nunopontes.me/smartstudy-video-quiz.mp4", "uploadDate": "2026-12-13", "duration": "PT25S"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Smart Study: Make a flashcard", "description": "Choose a card type, write the question and the answer, and save.", "thumbnailUrl": "https://nunopontes.me/smartstudy-video-new-card.jpg", "contentUrl": "https://nunopontes.me/smartstudy-video-new-card.mp4", "uploadDate": "2026-12-13", "duration": "PT16S"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoObject", "name": "Smart Study: Check your exams", "description": "See the exam calendar, open an exam, then look at your statistics.", "thumbnailUrl": "https://nunopontes.me/smartstudy-video-exam.jpg", "contentUrl": "https://nunopontes.me/smartstudy-video-exam.mp4", "uploadDate": "2026-12-13", "duration": "PT13S"}</script>
+<style>
+  :root { color-scheme: light dark; --bg:#f6f8fd; --fg:#161b26; --muted:#505a6e; --accent:#2f56b0; --on:#ffffff; --card:#e9eef9; --line:#d3dcef; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#10131b; --fg:#e8ebf4; --muted:#a3acc0; --accent:#9db6f5; --on:#0c1a3d; --card:#1a2030; --line:#2c354b; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.2; margin:8px 0; } h2 { font-size:1.3rem; margin:2.4rem 0 .6rem; color:var(--accent); } h3 { margin:0 0 .3rem; font-size:1.1rem; }
+  .muted { color:var(--muted); } a { color:var(--accent); }
+  .play { display:inline-block; background:var(--accent); color:var(--on); padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+  img, video { max-width:100%; height:auto; border-radius:14px; }
+  img.ui, video { border:1px solid var(--line); }
+  .shots { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:24px 0; } .shots img { width:100%; }
+  .videos { display:flex; gap:12px; margin:24px 0; } .videos figure { flex:1; min-width:0; margin:0; } .videos video { width:100%; } figcaption { color:var(--muted); font-size:.9rem; }
+  .step { display:flex; gap:20px; align-items:center; background:var(--card); border-radius:18px; padding:16px; margin:14px 0; } .step img { width:200px; flex:none; }
+  table { border-collapse:collapse; width:100%; } th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  @media (max-width:560px) { .step { flex-direction:column; } .videos { flex-direction:column; } .shots { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p><img src="smartstudy-icon-192.png" width="96" height="96" alt="Smart Study app icon" style="border-radius:20px"></p>
+<h1>Smart Study: flashcards and quizzes for your exams</h1>
+<p class="muted">An Android app by Keep It Simple Studios</p>
+<p>Make your own flashcards or import them, then study them with spaced repetition. Smart Study shows you what to review today and how ready you are for each exam. It works offline and needs no account.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.smartstudy&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" target="_blank" rel="noopener">Get Smart Study on Google Play</a></p>
+<div class="shots"><img class="ui" src="smartstudy-shot-01-flashcard.jpg" width="540" height="1080" alt="A flashcard with a question about physics and its answer" loading="lazy"><img class="ui" src="smartstudy-shot-02-review.jpg" width="540" height="1080" alt="The home screen with 12 cards due in today's review" loading="lazy"><img class="ui" src="smartstudy-shot-03-quiz-types.jpg" width="540" height="1080" alt="A multiple choice question answered correctly" loading="lazy"><img class="ui" src="smartstudy-shot-04-exam.jpg" width="540" height="1080" alt="An exam with 92 percent estimated readiness" loading="lazy"></div>
+
+<h2>Watch it work</h2>
+<div class="videos"><figure><video controls muted playsinline preload="none" poster="smartstudy-video-quiz.jpg" width="540" height="1200" aria-label="Study with a quiz"><source src="smartstudy-video-quiz.mp4" type="video/mp4"></video><figcaption><strong>Study with a quiz.</strong> Open a subject, tap play, and answer each card.</figcaption></figure><figure><video controls muted playsinline preload="none" poster="smartstudy-video-new-card.jpg" width="540" height="1200" aria-label="Make a flashcard"><source src="smartstudy-video-new-card.mp4" type="video/mp4"></video><figcaption><strong>Make a flashcard.</strong> Choose a card type, write the question and the answer, and save.</figcaption></figure><figure><video controls muted playsinline preload="none" poster="smartstudy-video-exam.jpg" width="540" height="1200" aria-label="Check your exams"><source src="smartstudy-video-exam.mp4" type="video/mp4"></video><figcaption><strong>Check your exams.</strong> See the exam calendar, open an exam, then look at your statistics.</figcaption></figure></div>
+
+<h2>What you can do</h2>
+<div class="step"><img class="ui" src="smartstudy-shot-02-review.jpg" width="540" height="1080" alt="The home screen with 12 cards due in today's review" loading="lazy"><div><h3>Review at the right time</h3><p>Today's review collects the cards that are due. Set a daily goal and keep a study streak. A reminder and a home screen widget help you return.</p></div></div>
+<div class="step"><img class="ui" src="smartstudy-shot-03-quiz-types.jpg" width="540" height="1080" alt="A multiple choice question answered correctly" loading="lazy"><div><h3>5 types of card</h3><p>Question and answer, true or false, multiple choice, fill in the blank and matching. Shuffle the cards, set a time limit and retry your wrong answers.</p></div></div>
+<div class="step"><img class="ui" src="smartstudy-shot-04-exam.jpg" width="540" height="1080" alt="An exam with 92 percent estimated readiness" loading="lazy"><div><h3>Plan your exams</h3><p>Add an exam, link cards to it and see your estimated readiness. You can export the date to your phone calendar.</p></div></div>
+<div class="step"><img class="ui" src="smartstudy-shot-05-import.jpg" width="540" height="1080" alt="How to import a CSV file or an Anki deck" loading="lazy"><div><h3>Bring your cards</h3><p>Import <a href="smartstudy-anki-import.html">Anki decks</a> and <a href="smartstudy-flashcards-from-csv.html">CSV files</a>. Share a subject with a classmate. Back up all your data to a file.</p></div></div>
+<div class="step"><img class="ui" src="smartstudy-shot-06-progress.jpg" width="540" height="1080" alt="Study streak and weekly progress" loading="lazy"><div><h3>See your progress</h3><p>Quiz history, weekly progress, a study calendar, accuracy by subject and achievements.</p></div></div>
+<div class="step"><img class="ui" src="smartstudy-shot-07-subjects.jpg" width="540" height="1080" alt="Subjects with the number of cards in each" loading="lazy"><div><h3>Organise your subjects</h3><p>Put subjects inside subjects, search your cards and mark favourites. Deleted items stay 30 days in Recently deleted.</p></div></div>
+
+<h2>Guides</h2>
+<ul>
+<li><a href="smartstudy-guide.html">How to use Smart Study</a></li>
+<li><a href="smartstudy-anki-import.html">Study your Anki decks on Android</a></li>
+<li><a href="smartstudy-flashcards-from-csv.html">Make flashcards from a spreadsheet (CSV)</a></li>
+</ul>
+
+<h2>Questions</h2>
+<h3>Is Smart Study free?</h3><p>Yes. It is free with ads. A one-time purchase removes the ads.</p><h3>Can I study offline?</h3><p>Yes. Your cards stay on your phone, so you can study without a connection.</p><h3>Can I import my Anki decks?</h3><p>Yes. Choose an .apkg file. Each note becomes 1 card with text.</p><h3>Can I import from a spreadsheet?</h3><p>Yes. Save it as a CSV file with the question in the first column and the answer in the second column.</p><h3>Do I need an account?</h3><p>No. There is no account and no sign-in.</p><h3>Which languages does it support?</h3><p>26 languages.</p>
+<p><a href="privacypolicy_smartStudy.html">Smart Study privacy policy</a></p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.smartstudy&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" target="_blank" rel="noopener">Get Smart Study on Google Play</a></p>
+</main>
+</body>
+</html>
