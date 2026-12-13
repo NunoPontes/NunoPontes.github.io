@@ -3,52 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Money Manager</title>
-<meta name="description" content="Money Manager is a personal finance app for Android. Your data stays on your phone.">
+<title>Money Manager: Offline Budget and Expense Tracker for Android</title>
+<meta name="description" content="Money Manager is an offline expense tracker and budget planner for Android. No account. Your money data stays on your phone.">
+<link rel="canonical" href="https://nunopontes.me/moneymanager.html">
+<link rel="icon" href="moneymanager-icon-120.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Money Manager: Offline Budget and Expense Tracker for Android">
+<meta property="og:description" content="Money Manager is an offline expense tracker and budget planner for Android. No account. Your money data stays on your phone.">
+<meta property="og:url" content="https://nunopontes.me/moneymanager.html">
+<meta property="og:image" content="https://nunopontes.me/moneymanager-feature.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "MobileApplication", "name": "Money Manager", "operatingSystem": "Android", "applicationCategory": "FinanceApplication", "description": "Money Manager is an offline expense tracker and budget planner for Android. No account. Your money data stays on your phone.", "url": "https://nunopontes.me/moneymanager.html", "installUrl": "https://play.google.com/store/apps/details?id=com.kiss.moneymanager", "image": "https://nunopontes.me/moneymanager-icon-120.png", "screenshot": "https://nunopontes.me/moneymanager-shot-01-transactions.jpg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Organization", "name": "Keep It Simple Studios"}}</script>
 <style>
-  :root { color-scheme: light dark; --bg:#f6faff; --fg:#10202f; --muted:#4a5b6c; --accent:#1565c0; --card:#ffffff; --line:#d3e0ee; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#0e141b; --fg:#e8eff6; --muted:#9db0c3; --accent:#64b5f6; --card:#151d27; --line:#2a3a4a; } }
+  :root { color-scheme: light dark; --bg:#f3f9f7; --fg:#14201e; --muted:#4a5e5a; --accent:#00695c; --on:#ffffff; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0a1110; --fg:#e6f0ee; --muted:#9fb5b0; --accent:#5cd6c4; --on:#05221d; } }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
   main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
-  h1 { font-size:2rem; margin:0 0 4px; } h2 { font-size:1.25rem; margin:2.2rem 0 .4rem; color:var(--accent); }
-  p, li { color:var(--fg); } .muted { color:var(--muted); }
-  a { color:var(--accent); }
+  h1 { font-size:2rem; line-height:1.2; margin:8px 0; } h2 { font-size:1.25rem; margin:2.2rem 0 .4rem; color:var(--accent); }
+  .muted { color:var(--muted); } a { color:var(--accent); }
+  .play { display:inline-block; background:var(--accent); color:var(--on); padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+  .shots { display:flex; gap:12px; margin:24px 0; } .shots img { width:100%; min-width:0; height:auto; border-radius:14px; }
+  .videos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; } .videos figure { margin:0; }
+  video { width:100%; height:auto; border-radius:14px; background:#000; }
+  figcaption { font-size:.9rem; }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; } .gallery img { width:100%; height:auto; border-radius:10px; }
+  .one { max-width:270px; height:auto; border-radius:14px; }
+  @media (max-width:560px) { .videos { grid-template-columns:1fr 1fr; } .gallery { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
 <main>
 <p><img src="moneymanager-icon-120.png" width="96" height="96" alt="Money Manager app icon" style="border-radius:20px"></p>
-<h1>Money Manager</h1>
-<p class="muted">A personal finance app for Android, by Nuno Pontes</p>
-
+<h1>Money Manager: offline budget and expense tracker</h1>
+<p class="muted">An Android app by Keep It Simple Studios</p>
 <h2>The purpose of Money Manager</h2>
 <p>Money Manager is an Android app to manage your personal money. You write down your income and expenses, and the app shows you where your money goes. It helps you keep to your budgets and reach your savings goals.</p>
-<p>Your data stays on your phone. There is no account to make, and you do not sign in to use the app.</p>
-<p>Read how the app handles your data in the <a href="https://nunopontes.me/privacypolicy_moneymanager.html">Money Manager privacy policy</a>.</p>
-<p><a href="https://play.google.com/store/apps/details?id=com.kiss.moneymanager" target="_blank" rel="noopener">Get Money Manager on Google Play</a></p>
-
+<p>Your money data stays on your phone. There is no account to make, and you do not sign in to use the app.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.moneymanager&referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding" target="_blank" rel="noopener">Get Money Manager on Google Play</a></p>
+<div class="shots">
+<img src="moneymanager-shot-01-transactions.jpg" width="540" height="1200" alt="The daily list of income and expenses">
+<img src="moneymanager-shot-03-budgets.jpg" width="540" height="1200" alt="Monthly budgets with what is left in each">
+<img src="moneymanager-shot-02-summary.jpg" width="540" height="1200" alt="Spending by category in a chart">
+</div>
+<h2>See it in action</h2>
+<div class="videos">
+<figure><video controls muted playsinline preload="none" width="540" height="1200" poster="moneymanager-video-add-expense.jpg" aria-label="Add an expense"><source src="moneymanager-video-add-expense.mp4" type="video/mp4"></video><figcaption class="muted">Add an expense</figcaption></figure>
+<figure><video controls muted playsinline preload="none" width="540" height="1200" poster="moneymanager-video-reports.jpg" aria-label="Charts, budgets and goals"><source src="moneymanager-video-reports.mp4" type="video/mp4"></video><figcaption class="muted">Charts, budgets and goals</figcaption></figure>
+<figure><video controls muted playsinline preload="none" width="540" height="1200" poster="moneymanager-video-export.jpg" aria-label="Export your data"><source src="moneymanager-video-export.mp4" type="video/mp4"></video><figcaption class="muted">Export your data</figcaption></figure>
+</div>
+<h2>How to use it</h2>
+<p>Read the <a href="moneymanager-guide.html">how-to guides</a>: your first expense, budgets, recurring payments, backups and more.</p>
+<p>Coming from another app? See how to <a href="moneymanager-import-realbyte.html">import from Realbyte Money Manager</a> or to <a href="moneymanager-ynab-alternative.html">move from YNAB</a>.</p>
+<h2>Screenshots</h2>
+<div class="gallery">
+<img src="moneymanager-shot-04-goals.jpg" width="540" height="1200" loading="lazy" alt="A savings goal and its progress">
+<img src="moneymanager-shot-05-accounts.jpg" width="540" height="1200" loading="lazy" alt="Balances of the bank, cash and savings accounts">
+<img src="moneymanager-shot-06-calendar.jpg" width="540" height="1200" loading="lazy" alt="A calendar with the spending of each day">
+<img src="moneymanager-shot-07-net-worth.jpg" width="540" height="1200" loading="lazy" alt="Net worth over the last 12 months">
+<img src="moneymanager-shot-08-import.jpg" width="540" height="1200" loading="lazy" alt="The file formats the app can import">
+<img src="moneymanager-shot-09-new-transaction.jpg" width="540" height="1200" loading="lazy" alt="Entering a new expense">
+<img src="moneymanager-shot-10-export.jpg" width="540" height="1200" loading="lazy" alt="Export to Excel, PDF or JSON">
+<img src="moneymanager-shot-12-categories.jpg" width="540" height="1200" loading="lazy" alt="Spending for each category">
+</div>
 <h2>What the app does</h2>
 <ul>
-  <li>Accounts for cash, bank, cards, savings, loans and investments</li>
-  <li>Income, expenses and transfers, with categories and tags</li>
-  <li>Budgets, savings goals and recurring transactions</li>
-  <li>Summaries, charts and net worth over time</li>
-  <li>Import from CSV or a Realbyte Money Manager backup, and export to Excel, PDF, CSV or JSON</li>
-  <li>Backup to a file, and app lock with a PIN or fingerprint</li>
+<li>Accounts for cash, bank, cards, savings, loans and investments</li>
+<li>Income, expenses and transfers, with categories, tags and split lines</li>
+<li>Weekly, monthly and yearly budgets, savings goals and recurring transactions</li>
+<li>Charts, summaries, net worth over time and a year in review</li>
+<li>Debts and loans, several currencies and receipt photos</li>
+<li>Import from Realbyte Money Manager, YNAB, Monefy, Wallet, Actual Budget, CSV, Excel, OFX, QFX and QIF</li>
+<li>Export to Excel, PDF, CSV or JSON</li>
+<li>Backup to a file or to your own Google Drive, and app lock with a PIN or fingerprint</li>
+<li>18 languages, with light, dark and black themes</li>
 </ul>
-
+<p>The free app shows ads on its report screens. Pro, a one-time purchase, removes the ads and lets you use the app in the browser on your computer, over your own Wi-Fi.</p>
 <h2>Why the app asks for Google Drive access</h2>
-<p>Google Drive backup comes with the next version of the app. It is optional. If you connect your Google Drive, the app saves backup files of your data in a folder named Money Manager in your own Drive. You can then restore them, for example on a new phone.</p>
+<p>Google Drive backup is optional. If you connect your Google Drive, the app saves backup files of your data in a folder named Money Manager in your own Drive. You can then restore them, for example on a new phone.</p>
 <ul>
-  <li>The app asks only for access to the files it made itself. It cannot see your other files.</li>
-  <li>The files go from your phone to your Drive. The developer never receives them.</li>
-  <li>You can protect the backups with a password.</li>
-  <li>You can disconnect Google Drive in the app at any time.</li>
+<li>The app asks only for access to the files it made itself. It cannot see your other files.</li>
+<li>The files go from your phone to your Drive. The developer never receives them.</li>
+<li>You can protect the backups with a password.</li>
+<li>You can disconnect Google Drive in the app at any time.</li>
 </ul>
-
 <h2>Privacy and contact</h2>
-<p><a href="https://nunopontes.me/privacypolicy_moneymanager.html">Privacy policy</a></p>
+<p><a href="privacypolicy_moneymanager.html">Money Manager privacy policy</a></p>
 <p>Questions? Write to <a href="mailto:nunopontes2015@gmail.com">nunopontes2015@gmail.com</a>.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.moneymanager&referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding_bottom" target="_blank" rel="noopener">Get Money Manager on Google Play</a></p>
 </main>
 </body>
 </html>
