@@ -22,6 +22,11 @@
   .muted { color:var(--muted); } a { color:var(--accent); }
   .play { display:inline-block; background:#ffd500; color:#1a1400; padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
   .shots { display:flex; gap:12px; margin:24px 0; } .shots img { width:100%; min-width:0; height:auto; border-radius:14px; }
+  .videos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; } .videos figure { margin:0; }
+  video { width:100%; height:auto; border-radius:14px; background:#000; }
+  figcaption { font-size:.9rem; }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; } .gallery img { width:100%; height:auto; border-radius:10px; }
+  @media (max-width:560px) { .videos { grid-template-columns:1fr 1fr; } .gallery { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
 <body>
@@ -36,6 +41,25 @@
 <img src="bigsign-sync.png" width="540" height="1080" alt="Syncing one sign across several phones">
 <img src="bigsign-editor.png" width="540" height="1080" alt="Choosing an animation for the message">
 </div>
+<h2>See it in action</h2>
+<div class="videos">
+<figure><video controls muted playsinline preload="none" width="540" height="1200" poster="bigsign-video-pickup.jpg" aria-label="Airport pickup sign from a template"><source src="bigsign-video-pickup.mp4" type="video/mp4"></video><figcaption class="muted">Airport pickup sign from a template</figcaption></figure>
+<figure><video controls muted playsinline preload="none" width="540" height="1200" poster="bigsign-video-concert.jpg" aria-label="Concert sign from a template"><source src="bigsign-video-concert.mp4" type="video/mp4"></video><figcaption class="muted">Concert sign from a template</figcaption></figure>
+<figure><video controls muted playsinline preload="none" width="540" height="1200" poster="bigsign-video-message.jpg" aria-label="Your own message with a ready-made style"><source src="bigsign-video-message.mp4" type="video/mp4"></video><figcaption class="muted">Your own message with a ready-made style</figcaption></figure>
+</div>
+<h2>Screenshots</h2>
+<div class="gallery">
+<img src="bigsign-shot-01-show-neon.jpg" width="540" height="1080" loading="lazy" alt="A neon sign that reads Gate 12, seen from afar">
+<img src="bigsign-shot-02-sync.jpg" width="540" height="1080" loading="lazy" alt="One sign shown on many phones">
+<img src="bigsign-shot-03-editor-presets.jpg" width="540" height="1080" loading="lazy" alt="Picking a ready-made style">
+<img src="bigsign-shot-04-show-airport.jpg" width="540" height="1080" loading="lazy" alt="A yellow airport pickup sign">
+<img src="bigsign-shot-05-editor-motion.jpg" width="540" height="1080" loading="lazy" alt="Animating a sign and sharing it as GIF or video">
+<img src="bigsign-shot-06-editor-colors.jpg" width="540" height="1080" loading="lazy" alt="Choosing colors for a sign">
+<img src="bigsign-shot-07-saved.jpg" width="540" height="1080" loading="lazy" alt="Saved messages and playlists">
+<img src="bigsign-shot-08-show-party.jpg" width="540" height="1080" loading="lazy" alt="A party sign that reads Welcome home">
+</div>
+<h2>How to use it</h2>
+<p>Read the <a href="bigsign-guide.html">Big Sign how-to guides</a>: your first sign, airport pickups, playlists, GIF and video sharing, and syncing several phones.</p>
 <h2>What you can do</h2>
 <ul>
 <li>8 ready-made presets: Classic, Airport, Neon, Party, Rainbow, Ticker, Alert and Elegant</li>
