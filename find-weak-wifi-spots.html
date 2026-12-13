@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to find weak WiFi spots at home with an Android phone</title>
+<meta name="description" content="Measure your WiFi signal room by room, read the dBm numbers and decide where to move the router or add a repeater.">
+<link rel="canonical" href="https://nunopontes.me/find-weak-wifi-spots.html">
+<link rel="icon" href="signalhunter-icon-192.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to find weak WiFi spots at home with an Android phone">
+<meta property="og:description" content="Measure your WiFi signal room by room, read the dBm numbers and decide where to move the router or add a repeater.">
+<meta property="og:url" content="https://nunopontes.me/find-weak-wifi-spots.html">
+<meta property="og:image" content="https://nunopontes.me/signalhunter-cover.jpg">
+<style>
+  :root { color-scheme: light dark; --bg:#f7f9fa; --fg:#16171c; --muted:#555866; --accent:#8a4b00; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#12171c; --fg:#eceef4; --muted:#a6a9b8; --accent:#ffb547; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:2rem; line-height:1.2; margin:8px 0; } h2 { font-size:1.25rem; margin:2.2rem 0 .4rem; color:var(--accent); }
+  .muted { color:var(--muted); } a { color:var(--accent); }
+  .play { display:inline-block; background:#ffb547; color:#1a1400; padding:12px 22px; border-radius:999px; font-weight:700; text-decoration:none; }
+  .shots { display:flex; gap:12px; margin:24px 0; } .shots img { width:100%; min-width:0; height:auto; border-radius:14px; }
+  .videos { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; } .videos figure { margin:0; }
+  video { width:100%; height:auto; border-radius:14px; background:#000; }
+  figcaption { font-size:.9rem; }
+  .gallery { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0; } .gallery img { width:100%; height:auto; border-radius:10px; }
+  @media (max-width:560px) { .videos { grid-template-columns:1fr 1fr; } .gallery { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<p><a href="signalhunter.html">Back to Signal Hunter</a></p>
+<h1>How to find weak WiFi spots at home</h1>
+<p>A slow video call in one room often means a weak signal there. You can measure it with your phone.</p>
+<h2>What the numbers mean</h2>
+<p>WiFi signal strength is measured in dBm. The numbers are negative, and a number closer to 0 is stronger. As a rough guide, -50 dBm is very good, -67 dBm is enough for video and -80 dBm is weak.</p>
+<h2>Measure each room</h2>
+<ol>
+<li>Connect your phone to your WiFi network.</li>
+<li>Open <a href="signalhunter.html">Signal Hunter</a> and tap WiFi signal map.</li>
+<li>Stand where you use the phone or the laptop.</li>
+<li>Name the place and tap Measure here.</li>
+<li>Repeat in each room.</li>
+</ol>
+<div class="videos"><figure><video controls muted playsinline preload="none" width="540" height="1200" poster="signalhunter-video-map.jpg" aria-label="Measuring the WiFi signal in 3 rooms"><source src="signalhunter-video-map.mp4" type="video/mp4"></video><figcaption class="muted">Measuring the WiFi signal in 3 rooms</figcaption></figure></div>
+<p class="muted">The videos show the real app, recorded in an Android emulator with test devices. The WiFi test network has the same strength in every room.</p>
+<h2>Improve a weak room</h2>
+<ul>
+<li>Move the router to a central, high place, away from thick walls and metal.</li>
+<li>Measure again after each change.</li>
+<li>Add a repeater or a mesh point halfway, where the signal is still good.</li>
+</ul>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.kiss.signalhunter&referrer=utm_source%3Dwebsite%26utm_medium%3Darticle" target="_blank" rel="noopener">Get Signal Hunter on Google Play</a></p>
+</main>
+</body>
+</html>
