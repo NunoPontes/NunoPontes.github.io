@@ -33,5 +33,11 @@
   <priority>0.80</priority>
 </url>
 
+<url>
+  <loc>https://nunopontes.me/mazecube.html</loc>
+  <lastmod>2026-12-13</lastmod>
+  <priority>0.80</priority>
+</url>
+
 
 </urlset>
