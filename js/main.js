@@ -133,6 +133,22 @@ document
     };
   });
 
+// Apps section: filter chips
+document.querySelectorAll("#app-chips .app-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const filter = chip.getAttribute("data-filter");
+    document
+      .querySelectorAll("#app-chips .app-chip")
+      .forEach((c) => c.classList.toggle("active", c === chip));
+    document.querySelectorAll("#app-grid .app-item").forEach((item) => {
+      item.classList.toggle(
+        "is-hidden",
+        filter !== "all" && item.getAttribute("data-cat") !== filter
+      );
+    });
+  });
+});
+
 popupBox.forEach((close) => {
   close.querySelector(".popup-modal__close").onclick = () => {
     close.classList.remove("active");

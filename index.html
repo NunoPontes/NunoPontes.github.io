@@ -35,6 +35,7 @@
 
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
+    <link href="css/apps.css" rel="stylesheet" />
   </head>
 
   <body data-spy="scroll" data-target=".navbar" data-offset="51">
@@ -72,8 +73,8 @@
           <a href="#home" class="nav-item nav-link active">Home</a>
           <a href="#about" class="nav-item nav-link">About</a>
           <a href="#qualification" class="nav-item nav-link">Experience</a>
-          <a href="#skill" class="nav-item nav-link">Skill</a>
           <a href="#portfolio" class="nav-item nav-link">Portfolio</a>
+          <a href="#apps" class="nav-item nav-link">Apps</a>
           <a href="#contact" class="nav-item nav-link">Contact</a>
         </div>
         <a
@@ -124,9 +125,6 @@
                 href="./assets/pdf/CV_NUNO_PONTES.pdf"
                 class="btn btn-outline-light mr-md-5"
                 >Download CV</a
-              >
-              <a href="signalhunter.html" class="btn btn-outline-light ml-2"
-                >Signal Hunter app</a
               >
             </div>
             <br />
@@ -355,31 +353,6 @@
             My Portfolio
           </h1>
         </div>
-        <div class="row">
-          <div class="col-12 text-center mb-2">
-            <ul class="list-inline mb-4" id="portfolio-flters">
-              <li
-                class="btn btn-sm btn-outline-primary m-1 active"
-                data-filter="*"
-              >
-                All
-              </li>
-              <li
-                class="btn btn-sm btn-outline-primary m-1"
-                data-filter=".first"
-              >
-                Professional
-              </li>
-              <li
-                class="btn btn-sm btn-outline-primary m-1"
-                data-filter=".second"
-              >
-                Personal Apps
-              </li>
-            </ul>
-          </div>
-        </div>
-
         <div class="row portfolio-container">
           <div
             class="col-lg-4 col-md-6 mb-4 portfolio-item first"
@@ -475,56 +448,6 @@
                 >
                   <h6 class="text-white" style="font-size: 20px">YouShip</h6>
 
-                  <i class="fa fa-plus text-white" style="font-size: 60px"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-4 col-md-6 mb-4 portfolio-item second"
-            data-name="p-5"
-          >
-            <div class="position-relative overflow-hidden mb-2">
-              <img
-                class="img-fluid rounded w-100"
-                src="./assets/img/flashlight/portfolio-4.png"
-                alt=""
-              />
-              <div
-                class="portfolio-btn d-flex align-items-center justify-content-center"
-              >
-                <div
-                  class="d-flex align-items-center justify-content-center flex-column"
-                  style="cursor: pointer"
-                >
-                  <h6 class="text-white" style="font-size: 20px">Flashlight</h6>
-                  <i class="fa fa-plus text-white" style="font-size: 60px"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-4 col-md-6 mb-4 portfolio-item second"
-            data-name="p-6"
-          >
-            <div class="position-relative overflow-hidden mb-2">
-              <img
-                class="img-fluid rounded w-100"
-                src="./assets/img/healthybattery/portfolio-5.png"
-                alt=""
-              />
-              <div
-                class="portfolio-btn d-flex align-items-center justify-content-center"
-              >
-                <div
-                  class="d-flex align-items-center justify-content-center flex-column"
-                  style="cursor: pointer"
-                >
-                  <h6 class="text-white" style="font-size: 20px">
-                    HealthyBattery
-                  </h6>
                   <i class="fa fa-plus text-white" style="font-size: 60px"></i>
                 </div>
               </div>
@@ -961,181 +884,196 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+    <!-- Portfolio End -->
 
-        <!-- project 5 modal -->
-        <div class="popup-modal fixed-top" data-target="p-5">
-          <div class="popup-modal__backdrop"></div>
-
-          <div class="popup-modal__content">
-            <button class="popup-modal__close">
-              <i class="fas fa-times"></i>
-            </button>
-
-            <div
-              class="popup-modal_content_container d-flex align-items-center flex-md-row flex-column"
-            >
-              <div class="popup-modal_content_left overflow-hidden">
-                <div class="swiper mySwiper" style="height: 100%">
-                  <!-- you can simple added dynamic number of slider with videos and photos by coping the swiper-slide div and -->
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100"
-                        src="./assets/img/flashlight/portfolio-4.png"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100 slider-image-two"
-                        src="./assets/img/flashlight/flashlight5x.jpg"
-                        style="width: auto !important"
-                        alt=""
-                      />
-                    </div>
-                  </div>
-                  <div class="swiper-button-next"></div>
-                  <div class="swiper-button-prev"></div>
-                  <div class="swiper-pagination"></div>
-                </div>
+    <!-- Apps Start -->
+    <div class="container-fluid pt-5 pb-3" id="apps">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="apps-title">My apps</h2>
+          <p class="apps-sub">12 free Android apps by Keep It Simple Studios. No accounts.</p>
+        </div>
+        <div class="app-chips" id="app-chips" role="group" aria-label="Filter apps">
+            <button type="button" class="app-chip active" data-filter="all">All (12)</button>
+            <button type="button" class="app-chip" data-filter="tools">Tools</button>
+            <button type="button" class="app-chip" data-filter="games">Games and fun</button>
+            <button type="button" class="app-chip" data-filter="life">Money and study</button>
+        </div>
+        <div class="row" id="app-grid">
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="signalhunter-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="signalhunter-icon-192.png" alt="Signal Hunter icon" loading="lazy" width="56" height="56">
               </div>
-              <div
-                class="popup-modal_content_right d-flex align-items-center flex-column p-md-5 p-3"
-              >
-                <!-- you can add photos, images, badges, text whatever you want, and you can style them as well :) -->
-                <h1 class="popup-modal-heading">Flashlight</h1>
-                <p class="popup-modal_paragraph">
-                  I created an Android flashlight app that doesn't require any
-                  extra permissions and can work on phones without a flash by
-                  adjusting the screen brightness.
-                </p>
-                <p>
-                  My motivation for developing this app was to address the issue
-                  of excessive permissions requested by other flashlight apps,
-                  which may compromise users' privacy.
-                </p>
-                <p>
-                  Additionally, I wanted to learn more about Android development
-                  and have the ability to customize my own app. The app utilized
-                  permissions and camera sensors to control the flashlight.
-                </p>
-
-                <hr />
-                <div>
-                  <a
-                    target="_blank"
-                    href="https://play.google.com/store/apps/details?id=com.nunop.flashligth"
-                  >
-                    <img
-                      alt="Get it on Google Play"
-                      src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-                      width="200"
-                    />
-                  </a>
-                </div>
+              <div class="app-body">
+                <h3>Signal Hunter</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Find lost earbuds with a hot and cold hunt.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="signalhunter.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.signalhunter" target="_blank" rel="noopener">Google Play</a></div>
               </div>
             </div>
           </div>
-        </div>
-
-        <!-- project 6 modal -->
-        <div class="popup-modal fixed-top" data-target="p-6">
-          <div class="popup-modal__backdrop"></div>
-
-          <div class="popup-modal__content">
-            <button class="popup-modal__close">
-              <i class="fas fa-times"></i>
-            </button>
-
-            <div
-              class="popup-modal_content_container d-flex align-items-center flex-md-row flex-column"
-            >
-              <div class="popup-modal_content_left overflow-hidden">
-                <div class="swiper mySwiper" style="height: 100%">
-                  <!-- you can simple added dynamic number of slider with videos and photos by coping the swiper-slide div and -->
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100"
-                        src="./assets/img/healthybattery/portfolio-5.png"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100 slider-image-two"
-                        src="./assets/img/healthybattery/healthybattery_pixel.png"
-                        alt=""
-                        style="width: auto !important"
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100 slider-image-two"
-                        src="./assets/img/healthybattery/healthybattery_pixel2.png"
-                        alt=""
-                        style="width: auto !important"
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100 slider-image-three"
-                        src="./assets/img/healthybattery/healthybattery_pixel3.png"
-                        alt=""
-                        style="width: auto !important"
-                      />
-                    </div>
-                  </div>
-                  <div class="swiper-button-next"></div>
-                  <div class="swiper-button-prev"></div>
-                  <div class="swiper-pagination"></div>
-                </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="mazecube-cover.png" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="mazecube-icon-192.png" alt="Maze Cube icon" loading="lazy" width="56" height="56">
               </div>
-              <div
-                class="popup-modal_content_right d-flex align-items-center flex-column p-md-5 p-3"
-              >
-                <!-- you can add photos, images, badges, text whatever you want, and you can style them as well :) -->
-                <h1 class="popup-modal-heading">HealthyBattery</h1>
-                <p class="popup-modal_paragraph">
-                  I have developed an Android application aimed at helping users
-                  adopt good battery-saving habits to increase the phone's
-                  battery life.
-                </p>
-                <p>
-                  I decided to create this app as it was something I had been
-                  wanting to do for a while, and it also allowed me to learn
-                  more about Android development and personalize the app.
-                </p>
-                <p>
-                  To build the app, I utilized various technologies including
-                  permissions, services, and internal/external storage.
-                </p>
-                <p>
-                  I also made use of the battery sensors and the battery manager
-                  class to gather information on the battery usage and provide
-                  tips to the user on how to optimize their phone's battery
-                  life.
-                </p>
-
-                <div>
-                  <a
-                    target="_blank"
-                    href="https://play.google.com/store/apps/details?id=com.keepitsimplestudios.healthybattery"
-                  >
-                    <img
-                      alt="Get it on Google Play"
-                      src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-                      width="200"
-                    />
-                  </a>
-                </div>
+              <div class="app-body">
+                <h3>Maze Cube</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Roll the ball through mazes on a 3D cube.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="mazecube.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.mazecube" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="life">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="moneymanager-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="moneymanager-icon-120.png" alt="Money Manager icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Money Manager</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Offline expense tracker and budget planner.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="moneymanager.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.moneymanager" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="life">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="smartstudy-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="smartstudy-icon-192.png" alt="Smart Study icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Smart Study</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Flashcards and quizzes with spaced repetition.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="smartstudy.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.smartstudy" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="morsetorch-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="morsetorch-icon-192.png" alt="Morse Torch icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Morse Torch</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Flashlight and Morse code translator.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="morsetorch.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.morsetorch" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="tallycounter-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="tallycounter-icon-192.png" alt="Tally Counter icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Tally Counter</h3>
+                <div class="app-tags"><span class="app-tag">Android · Wear OS</span></div>
+                <p>A simple click counter with widgets and history.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="tallycounter.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.tallycounter" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="rowly-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="rowly-icon-192.png" alt="Rowly icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Rowly</h3>
+                <div class="app-tags"><span class="app-tag">Android · Wear OS</span></div>
+                <p>Row and stitch counter for knitting and crochet.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="rowly.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.rowly" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="round-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="round-icon-192.png" alt="Round icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Round</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>50 offline games for 2 players. No internet.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="round.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.navalbattle.app" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="couchclash-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="couchclash-icon-192.png" alt="Couch Clash icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Couch Clash</h3>
+                <div class="app-tags"><span class="app-tag">Android TV · Android</span></div>
+                <p>25 party games on Android TV. Phones are controllers.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="couchclash.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.couchclash" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover app-cover-sign" aria-hidden="true"><span>Make some noise!</span></div>
+                <img class="app-icon" src="bigsign-icon-192.png" alt="Big Sign icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Big Sign</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Turn your phone into a scrolling LED banner.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="bigsign.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.bigsign" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover app-cover-white"><img src="assets/img/healthybattery/portfolio-5.png" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="assets/img/healthybattery/portfolio-5.png" alt="Healthy Battery icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Healthy Battery</h3>
+                <div class="app-tags"><span class="app-tag">Android</span><span class="app-tag app-tag-warn">Ends in 2027</span></div>
+                <p>Battery tips to help your phone last longer.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="https://play.google.com/store/apps/details?id=com.keepitsimplestudios.healthybattery" target="_blank" rel="noopener">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="crux-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="crux-icon-192.png" alt="Crux icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Crux: One Finger Climber</h3>
+                <div class="app-tags"><span class="app-tag">Android</span><span class="app-tag app-tag-new">In review</span></div>
+                <p>Climb an endless wall with one finger. Dodge rocks, grab coins, beat your best.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="crux.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.crux" target="_blank" rel="noopener">Google Play</a></div>
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <!-- Portfolio End -->
+    <!-- Apps End -->
 
     <!-- Contact Start -->
     <div class="container-fluid py-5" id="contact">
@@ -1256,18 +1194,6 @@
             ><i class="fab fa-github"></i
           ></a>
         </div>
-        <p>
-          Apps:
-          <a class="text-white" href="moneymanager.html"><u>Money Manager</u></a>,
-          <a class="text-white" href="bigsign.html"><u>Big Sign</u></a>,
-          <a class="text-white" href="smartstudy.html"><u>Smart Study</u></a>,
-          <a class="text-white" href="morsetorch.html"><u>Morse Torch</u></a>,
-          <a class="text-white" href="round.html"><u>Round</u></a>,
-          <a class="text-white" href="tallycounter.html"><u>Tally Counter</u></a>,
-          <a class="text-white" href="rowly.html"><u>Rowly</u></a>,
-          <a class="text-white" href="couchclash.html"><u>Couch Clash</u></a>,
-          <a class="text-white" href="crux.html"><u>Crux</u></a>
-        </p>
         <p>
           Copyright
           <script>
