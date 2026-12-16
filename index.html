@@ -23,994 +23,229 @@
       rel="stylesheet"
     />
 
-    <!-- Libraries Stylesheet -->
-    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
-    <link href="lib/lightbox/css/lightbox.min.css" rel="stylesheet" />
-
-    <!-- swiper js cdn -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css"
-    />
-
     <!-- Customized Bootstrap Stylesheet -->
     <link href="css/style.css" rel="stylesheet" />
     <link href="css/apps.css" rel="stylesheet" />
+    <link href="css/theme.css" rel="stylesheet" />
+
+    <script>
+      // Set the color mode before the first paint
+      (function () {
+        var saved = null;
+        try { saved = localStorage.getItem("theme"); } catch (e) {}
+        var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.className = dark ? "js dark" : "js";
+      })();
+    </script>
   </head>
 
-  <body data-spy="scroll" data-target=".navbar" data-offset="51">
-    <!-- SVG filters powering .text-stroke headings (see css/style.css) -->
-    <svg width="0" height="0" style="position: absolute">
+  <body>
+    <!-- SVG filters for the outlined titles. They draw one clean outline around the whole letter. -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
-        <filter id="text-dilate-1" x="-50%" y="-50%" width="200%" height="200%">
-          <feMorphology operator="dilate" radius="1" />
+        <filter id="outline-name" x="-5%" y="-20%" width="110%" height="140%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="grow" />
+          <feComposite in="grow" in2="SourceAlpha" operator="out" result="ring" />
+          <feFlood flood-color="#ffffff" />
+          <feComposite in2="ring" operator="in" />
         </filter>
-        <filter id="text-dilate-2" x="-50%" y="-50%" width="200%" height="200%">
-          <feMorphology operator="dilate" radius="2" />
+        <filter id="outline-ghost" x="-5%" y="-20%" width="110%" height="140%">
+          <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="grow" />
+          <feFlood class="ghost-stroke" result="color" />
+          <feComposite in="color" in2="grow" operator="in" result="edge" />
+          <feMerge>
+            <feMergeNode in="edge" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
         </filter>
       </defs>
     </svg>
 
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <!-- Navbar Start -->
-    <nav
-      class="navbar fixed-top shadow-sm navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-lg-5"
-    >
-      <a href="index.html" class="navbar-brand ml-lg-3">
-        <h1 class="m-0 display-5">
-          <span class="text-primary">Nuno</span>Pontes
-        </h1>
-      </a>
-      <button
-        type="button"
-        class="navbar-toggler"
-        data-toggle="collapse"
-        data-target="#navbarCollapse"
-      >
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse px-lg-3" id="navbarCollapse">
-        <div class="navbar-nav m-auto py-0">
-          <a href="#home" class="nav-item nav-link active">Home</a>
-          <a href="#about" class="nav-item nav-link">About</a>
-          <a href="#qualification" class="nav-item nav-link">Experience</a>
-          <a href="#portfolio" class="nav-item nav-link">Portfolio</a>
-          <a href="#apps" class="nav-item nav-link">Apps</a>
-          <a href="#contact" class="nav-item nav-link">Contact</a>
-        </div>
-        <a
-          target="_blank"
-          href="assets/pdf/CV_NUNO_PONTES.pdf"
-          class="btn btn-outline-primary d-none d-lg-block"
-          >Download my CV</a
-        >
+    <nav class="site-nav" aria-label="Main">
+      <a class="site-brand" href="#home">Nuno Pontes</a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-links"><i class="fas fa-bars" aria-hidden="true"></i></button>
+      <div class="site-links" id="site-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#apps">Apps</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-cv" href="assets/pdf/CV_NUNO_PONTES.pdf" target="_blank">Download CV</a>
       </div>
+      <button type="button" class="mode-toggle" aria-label="Dark mode" aria-pressed="false"><i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i></button>
     </nav>
     <!-- Navbar End -->
 
+    <main id="main" tabindex="-1">
     <!-- Header Start -->
-    <div
-      class="container-fluid bg-primary d-flex align-items-center mb-5 py-5"
-      id="home"
-      style="min-height: 100vh"
-    >
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-lg-5 px-5 pl-lg-0 pb-5 pb-lg-0">
-            <img
-              class="img-fluid w-100 rounded-circle shadow-sm"
-              src="assets/img/profile/profile.jpg"
-              alt=""
-            />
+    <header class="hero" id="home">
+      <div class="hero-in">
+        <div class="hero-photo">
+          <img src="assets/img/profile/profile.jpg" alt="Nuno Pontes">
+        </div>
+        <div class="hero-text">
+          <p class="hero-hi">I'm</p>
+          <h1 class="hero-name">Nuno Pontes</h1>
+          <p class="hero-role"><b>Senior Android Engineer.</b> I build apps people use every day.</p>
+          <div class="hero-btns">
+            <a class="pill pill-light" href="assets/pdf/CV_NUNO_PONTES.pdf" target="_blank">Download CV</a>
+            <a class="pill pill-ghost" href="#contact">Say hello</a>
           </div>
-          <div class="col-lg-7 text-center text-lg-left">
-            <h3 class="text-white font-weight-normal mb-3">I'm</h3>
-            <h1
-              class="display-3 text-uppercase mb-2 text-stroke"
-              style="--stroke-color: #ffffff; --stroke-fill: #2596be; --stroke-filter: url(#text-dilate-2); --stroke-letter-spacing: 0.04em"
-            >
-              <span class="text-stroke-bg" aria-hidden="true">Nuno Pontes</span>
-              <span class="text-stroke-fg">Nuno Pontes</span>
-            </h1>
-            <h1
-              class="typed-text-output d-inline font-weight-lighter text-white"
-            ></h1>
-            <div class="typed-text d-none">
-              Software Engineer, Android Developer
-            </div>
-            <div
-              class="d-flex align-items-center justify-content-center justify-content-lg-start pt-5"
-            >
-              <a
-                target="_blank"
-                href="./assets/pdf/CV_NUNO_PONTES.pdf"
-                class="btn btn-outline-light mr-md-5"
-                >Download CV</a
-              >
-            </div>
-            <br />
-            <div
-              class="d-flex align-items-center justify-content-center justify-content-lg-start"
-            >
-              <a
-                class="btn btn-outline-light btn-social"
-                target="_blank"
-                href="https://www.linkedin.com/in/nunopontes/"
-                ><i class="fab fa-linkedin-in"></i
-              ></a>
-              <a
-                class="btn btn-outline-light btn-social mx-1"
-                target="_blank"
-                href="https://play.google.com/store/apps/developer?id=Keep+It+Simple+Studios"
-                ><i class="fab fa-android"></i
-              ></a>
-              <a
-                class="btn btn-outline-light btn-social"
-                target="_blank"
-                href="https://github.com/NunoPontes"
-                ><i class="fab fa-github"></i
-              ></a>
-            </div>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/nunopontes/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://play.google.com/store/apps/developer?id=Keep+It+Simple+Studios" target="_blank" rel="noopener" aria-label="Google Play"><i class="fab fa-google-play" aria-hidden="true"></i></a>
+            <a href="https://github.com/NunoPontes" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
           </div>
         </div>
       </div>
-    </div>
+      <a class="hero-cue" href="#about" aria-label="Scroll to About"><i class="fas fa-angle-down" aria-hidden="true"></i></a>
+    </header>
     <!-- Header End -->
 
     <!-- About Start -->
-    <div class="container-fluid py-5" id="about">
+    <section class="block" id="about" aria-labelledby="about-title">
       <div class="container">
-        <div
-          class="position-relative d-flex align-items-center justify-content-center"
-        >
-          <h1
-            class="display-1 text-uppercase text-stroke"
-            style="--stroke-color: #dee2e6; --stroke-fill: #ffffff; --stroke-filter: url(#text-dilate-1)"
-          >
-            <span class="text-stroke-bg" aria-hidden="true">About</span>
-            <span class="text-stroke-fg">About</span>
-          </h1>
-          <h1 class="position-absolute text-uppercase text-primary">
-            About Me
-          </h1>
-        </div>
-        <div class="row align-items-center">
-          <div class="col-lg-5 pb-4 pb-lg-0">
-            <img
-              class="img-fluid rounded w-100"
-              src="./assets/img/profile/profile.jpg"
-              alt=""
-            />
-          </div>
-          <div class="col-lg-7">
-            <h3 class="mb-4">Software Engineer</h3>
-            <p>
-              As a passionate software developer with a degree in Computer
-              Science and a focus on Application Development, I have a deep love
-              for the Android platform and a desire to continuously gain more
-              experience in this amazing universe. I am always eager to learn
-              and apply new technologies and techniques to create apps that can
-              positively impact people's lives. In addition to my passion for
-              software development, I also have a keen interest in 3D printing
-              and climbing. My diverse set of interests and skills make me a
-              versatile and valuable addition to any team.
-            </p>
-          </div>
+        <header class="ghost-head rv">
+          <span class="ghost" aria-hidden="true">About</span>
+          <h2 id="about-title">About me</h2>
+          <p>Who is behind the apps</p>
+        </header>
+        <div class="about-text rv">
+          <h3>I turn small ideas into apps that people keep on their phone.</h3>
+          <p>I am a software engineer with a degree in Computer Science and a focus on application development. I care about stable, readable code.</p>
+          <p>Outside work I print in 3D and I climb. Both teach the same thing: plan the route, then move one step at a time.</p>
         </div>
       </div>
-    </div>
+    </section>
     <!-- About End -->
 
-    <!-- Qualification Start -->
-    <div class="container-fluid py-5" id="qualification">
+    <!-- Experience Start -->
+    <section class="block band" id="experience" aria-labelledby="experience-title">
       <div class="container">
-        <div
-          class="position-relative d-flex align-items-center justify-content-center"
-        >
-          <h1
-            class="display-1 text-uppercase text-stroke"
-            style="--stroke-color: #dee2e6; --stroke-fill: #ffffff; --stroke-filter: url(#text-dilate-1)"
-          >
-            <span class="text-stroke-bg" aria-hidden="true">Experience</span>
-            <span class="text-stroke-fg">Experience</span>
-          </h1>
-          <h1 class="position-absolute text-uppercase text-primary">
-            My Experience
-          </h1>
-        </div>
-        <div class="row align-items-center">
-          <div class="col-lg-6">
-            <h3 class="mb-4">My Experience</h3>
-            <div class="border-left border-primary pt-2 pl-4 ml-2">
-              <div class="position-relative mb-4">
-                <i
-                  class="far fa-dot-circle text-primary position-absolute"
-                  style="top: 2px; left: -32px"
-                ></i>
-                <h5 class="font-weight-bold mb-1">Senior Android Engineer</h5>
-                <p class="mb-2">
-                  <strong>VML Apps</strong> |
-                  <small>Sep 2022 - Ongoing</small>
-                </p>
-                <p>
-                  • Pitched an enterprise solution and secured a $500k mobile
-                  application project
-                </p>
-                <p>
-                  • Revamped an airline app by solving critical bugs and
-                  implementing new features, resulting in a faster and smoother
-                  onboard experience for users, which led to a decrease in
-                  support contacts
-                </p>
-                <p>• Created a proof of concept app used in a TV commercial</p>
-                <p>• Engineered 4 apps for utility companies in React Native</p>
+        <header class="ghost-head rv">
+          <span class="ghost" aria-hidden="true">Work</span>
+          <h2 id="experience-title">Experience</h2>
+          <p>5 companies since 2016</p>
+        </header>
+        <div class="tl">
+          <article class="job rv">
+            <div class="job-top">
+              <img src="assets/img/distilled/distilled.jpg" alt="Distilled logo" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Distilled</h3>
+                <p>Dublin, Ireland · Remote</p>
               </div>
-              <div class="position-relative mb-4">
-                <i
-                  class="far fa-dot-circle text-primary position-absolute"
-                  style="top: 2px; left: -32px"
-                ></i>
-                <h5 class="font-weight-bold mb-1">Mobile Software Developer</h5>
-                <p class="mb-2">
-                  <strong>Frotcom - Intelligent Fleets</strong> |
-                  <small>Feb 2019 - Sep 2022</small>
-                </p>
-                <p>
-                  • Served as tech lead, guiding and mentoring team members,
-                  improving onboarding and pull requests
-                </p>
-                <p>
-                  • Achieved zero memory leaks on our apps, thus reducing memory
-                  crashes by 100%
-                </p>
-                <p>
-                  • Built pipelines on Jenkins that helped developers by
-                  making code analysis and running tests automatically, thus
-                  preventing the release of non-compliant code
-                </p>
-                <p>
-                  • Developed, tested and maintained apps for Android, iOS and
-                  Xamarin
-                </p>
-                <p>
-                  • Migrated codebases from Java to Kotlin and added unit/UI
-                  tests for stability and robustness
-                </p>
-                <p>
-                  • Planned and executed migration from MVP to MVVM
-                  architecture, improving app performance and reducing
-                  complexity
-                </p>
-              </div>
-              <div class="position-relative mb-4">
-                <i
-                  class="far fa-dot-circle text-primary position-absolute"
-                  style="top: 2px; left: -32px"
-                ></i>
-                <h5 class="font-weight-bold mb-1">Java Developer</h5>
-                <p class="mb-2">
-                  <strong>La Redoute</strong> |
-                  <small>Apr 2017 - Feb 2019</small>
-                </p>
-                <p>
-                  • Engineered Java Batch programs as a strategic replacement
-                  for outdated COBOL programs. This transition optimized
-                  maintainability and reduced costs
-                </p>
-                <p>
-                  • Modernized the company's infrastructure using the Elastic
-                  Stack to migrate data to faster databases and to allow for
-                  better data visualization. This reduced response
-                  times
-                </p>
-                <p>
-                  • Revamped legacy SOAP procedures, transitioning them to
-                  modern REST Web Services, leading to improved efficiency
-                </p>
-                <p>
-                  • Updated and managed COBOL programs, ensuring their continued
-                  reliability and functionality
-                </p>
-              </div>
-              <div class="position-relative mb-4">
-                <i
-                  class="far fa-dot-circle text-primary position-absolute"
-                  style="top: 2px; left: -32px"
-                ></i>
-                <h5 class="font-weight-bold mb-1">Android Wear Developer</h5>
-                <p class="mb-2">
-                  <strong>YouShip</strong> | <small>Sep 2016 - Feb 2017</small>
-                </p>
-                <p>
-                  • Designed and built an Android Wear application from the
-                  ground up
-                </p>
-                <p>
-                  • Oversaw the complete lifecycle of a native Android Wear
-                  application
-                </p>
-              </div>
+              <span class="job-date">Jun 2024 to now</span>
             </div>
-          </div>
+            <ol class="roles">
+              <li><span class="role-title">Senior Software Engineer II</span><span class="role-promo"><i class="fas fa-arrow-up" aria-hidden="true"></i> Promoted</span><span class="role-date">Jul 2026 to now</span></li>
+              <li><span class="role-title">Senior Software Engineer I</span><span class="role-date">Jun 2024 to Aug 2026</span></li>
+            </ol>
+            <!-- TODO: describe the work at Distilled -->
+            <p class="job-todo">TODO</p>
+          </article>
+          <article class="job rv">
+            <div class="job-top">
+              <img src="assets/img/vmlapps/vmlapps.png" alt="VML logo" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Senior Android Engineer</h3>
+                <p>VML Apps</p>
+              </div>
+              <span class="job-date">Sep 2022 to Jun 2024</span>
+            </div>
+            <ul>
+              <li>Pitched an enterprise solution and secured a <b>$500k</b> mobile application project.</li>
+              <li>Revamped an airline app by solving critical bugs and adding new features, which led to a decrease in support contacts.</li>
+              <li>Created a proof of concept app used in a <b>TV commercial</b>.</li>
+              <li>Engineered <b>4 apps</b> for utility companies in React Native.</li>
+            </ul>
+            <div class="job-foot"><span class="job-chip">Android</span><span class="job-chip">React Native</span><button type="button" class="job-more" aria-haspopup="dialog" data-open-modal="p-1" aria-label="View project: VML Apps">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+          </article>
+          <article class="job rv">
+            <div class="job-top">
+              <img src="assets/img/frotcom/portfolio-1.png" alt="Frotcom logo" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Frotcom · Intelligent Fleets</h3>
+                <p>Aveiro, Portugal</p>
+              </div>
+              <span class="job-date">Feb 2019 to Sep 2022</span>
+            </div>
+            <ol class="roles">
+              <li><span class="role-title">Mobile Tech Lead</span><span class="role-promo"><i class="fas fa-arrow-up" aria-hidden="true"></i> Promoted</span><span class="role-date">Sep 2021 to Sep 2022</span></li>
+              <li><span class="role-title">Software Developer</span><span class="role-date">Feb 2019 to Sep 2021</span></li>
+            </ol>
+            <ul>
+              <li>Served as tech lead, mentoring team members and improving onboarding and pull requests.</li>
+              <li>Achieved <b>zero memory leaks</b>, which reduced memory crashes by 100%.</li>
+              <li>Migrated codebases from Java to Kotlin and from MVP to MVVM, and added unit and UI tests.</li>
+              <li>Built Jenkins pipelines that stop the release of non-compliant code.</li>
+            </ul>
+            <div class="job-foot"><span class="job-chip">Kotlin</span><span class="job-chip">MVVM</span><span class="job-chip">Jenkins</span><span class="job-chip">Android</span><span class="job-chip">iOS</span><span class="job-chip">Xamarin</span><button type="button" class="job-more" aria-haspopup="dialog" data-open-modal="p-2" aria-label="View project: Frotcom">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+          </article>
+          <article class="job rv">
+            <div class="job-top">
+              <img src="assets/img/laredoute/portfolio-2.png" alt="La Redoute logo" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Java Developer</h3>
+                <p>La Redoute</p>
+              </div>
+              <span class="job-date">Apr 2017 to Feb 2019</span>
+            </div>
+            <ul>
+              <li>Replaced outdated COBOL programs with Java batch programs, which reduced costs.</li>
+              <li>Used the Elastic Stack to move data to faster databases, which reduced response times.</li>
+              <li>Moved legacy SOAP procedures to modern REST web services.</li>
+            </ul>
+            <div class="job-foot"><span class="job-chip">Java</span><span class="job-chip">Spring</span><span class="job-chip">REST</span><span class="job-chip">Elastic Stack</span><span class="job-chip">COBOL</span><button type="button" class="job-more" aria-haspopup="dialog" data-open-modal="p-3" aria-label="View project: La Redoute">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+          </article>
+          <article class="job rv">
+            <div class="job-top">
+              <img src="assets/img/youship/portfolio-3.png" alt="YouShip logo" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Android Wear Developer</h3>
+                <p>YouShip</p>
+              </div>
+              <span class="job-date">Sep 2016 to Feb 2017</span>
+            </div>
+            <ul>
+              <li>Designed and built an Android Wear application from the ground up.</li>
+              <li>Oversaw the complete lifecycle of a native Android Wear application.</li>
+            </ul>
+            <div class="job-foot"><span class="job-chip">Android Wear</span><span class="job-chip">MVP</span><span class="job-chip">Google Maps API</span><button type="button" class="job-more" aria-haspopup="dialog" data-open-modal="p-4" aria-label="View project: YouShip">View project <i class="fas fa-arrow-right" aria-hidden="true"></i></button></div>
+          </article>
         </div>
       </div>
-    </div>
-    <!-- Qualification End -->
-
-    <!-- Portfolio Start -->
-    <div class="container-fluid pt-5 pb-3" id="portfolio">
-      <div class="container">
-        <div
-          class="position-relative d-flex align-items-center justify-content-center"
-        >
-          <h1
-            class="display-1 text-uppercase text-stroke"
-            style="--stroke-color: #dee2e6; --stroke-fill: #ffffff; --stroke-filter: url(#text-dilate-1)"
-          >
-            <span class="text-stroke-bg" aria-hidden="true">Portfolio</span>
-            <span class="text-stroke-fg">Portfolio</span>
-          </h1>
-          <h1 class="position-absolute text-uppercase text-primary">
-            My Portfolio
-          </h1>
-        </div>
-        <div class="row portfolio-container">
-          <div
-            class="col-lg-4 col-md-6 mb-4 portfolio-item first"
-            data-name="p-1"
-          >
-            <div class="position-relative overflow-hidden mb-2">
-              <img
-                class="img-fluid rounded w-100"
-                src="./assets/img/vmlapps/vmlapps.png"
-                alt=""
-              />
-              <div
-                class="portfolio-btn d-flex align-items-center justify-content-center"
-              >
-                <div
-                  class="d-flex align-items-center justify-content-center flex-column"
-                  style="cursor: pointer"
-                >
-                  <h6 class="text-white" style="font-size: 20px">VML Apps</h6>
-                  <i class="fa fa-plus text-white" style="font-size: 60px"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-4 col-md-6 mb-4 portfolio-item first"
-            data-name="p-2"
-          >
-            <div class="position-relative overflow-hidden mb-2">
-              <img
-                class="img-fluid rounded w-100"
-                src="./assets/img/frotcom/portfolio-1.png"
-                alt=""
-              />
-              <div
-                class="portfolio-btn d-flex align-items-center justify-content-center"
-              >
-                <div
-                  class="d-flex align-items-center justify-content-center flex-column"
-                  style="cursor: pointer"
-                >
-                  <h6 class="text-white" style="font-size: 20px">
-                    Frotcom - Intelligent Fleets
-                  </h6>
-                  <i class="fa fa-plus text-white" style="font-size: 60px"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-4 col-md-6 mb-4 portfolio-item first"
-            data-name="p-3"
-          >
-            <div class="position-relative overflow-hidden mb-2">
-              <img
-                class="img-fluid rounded w-100"
-                src="./assets/img/laredoute/portfolio-2.png"
-                alt=""
-              />
-              <div
-                class="portfolio-btn d-flex align-items-center justify-content-center"
-              >
-                <div
-                  class="d-flex align-items-center justify-content-center flex-column"
-                  style="cursor: pointer"
-                >
-                  <h6 class="text-white" style="font-size: 20px">La Redoute</h6>
-
-                  <i class="fa fa-plus text-white" style="font-size: 60px"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div
-            class="col-lg-4 col-md-6 mb-4 portfolio-item first"
-            data-name="p-4"
-          >
-            <div class="position-relative overflow-hidden mb-2">
-              <img
-                class="img-fluid rounded w-100"
-                src="./assets/img/youship/portfolio-3.png"
-                alt=""
-              />
-              <div
-                class="portfolio-btn d-flex align-items-center justify-content-center"
-              >
-                <div
-                  class="d-flex align-items-center justify-content-center flex-column"
-                  style="cursor: pointer"
-                >
-                  <h6 class="text-white" style="font-size: 20px">YouShip</h6>
-
-                  <i class="fa fa-plus text-white" style="font-size: 60px"></i>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- modal preview container -->
-      <div class="modal_preview_container">
-        <!-- project 1 modal -->
-        <div class="popup-modal fixed-top" data-target="p-1">
-          <div class="popup-modal__backdrop"></div>
-
-          <div class="popup-modal__content">
-            <button class="popup-modal__close">
-              <i class="fas fa-times"></i>
-            </button>
-
-            <div
-              class="popup-modal_content_container d-flex align-items-center flex-md-row flex-column"
-            >
-              <div class="popup-modal_content_left overflow-hidden">
-                <div class="swiper mySwiper" style="height: 100%">
-                  <div class="swiper-wrapper">
-                    <!-- you can simple added dynamic number of slider with videos and photos by coping the swiper-slide div and -->
-                    <div class="swiper-slide">
-                      <img src="./assets/img/vmlapps/vmlapps.png" alt="" />
-                    </div>
-                  </div>
-                  <div class="swiper-button-next"></div>
-                  <div class="swiper-button-prev"></div>
-                  <div class="swiper-pagination"></div>
-                </div>
-              </div>
-              <div
-                class="popup-modal_content_right d-flex align-items-center flex-column p-md-5 p-3"
-              >
-                <!-- you can add photos, images, badges, text whatever you want, and you can style them as well :) -->
-                <h1 class="popup-modal-heading">VML Apps</h1>
-                <p class="popup-modal_paragraph">
-                  I improved the user experience of an airline app by fixing
-                  bugs and adding new features.
-                </p>
-
-                <p>
-                  Additionally, I demonstrated my innovative thinking and
-                  high-quality work by creating a proof of concept app that was
-                  featured in a TV commercial.
-                </p>
-
-                <p>
-                  I also developed four apps for utility companies that were
-                  tailored to their specific needs, delivering efficient and
-                  effective solutions.
-                </p>
-
-                <!-- ul items -->
-                <div style="width: 100%">
-                  <h2>Technologies I used to build the project</h2>
-                  <ul>
-                    <li>Kotlin</li>
-                    <li>Java</li>
-                    <li>React Native</li>
-                    <li>JavaScript</li>
-                    <li>TypeScript</li>
-                    <li>Compose</li>
-                    <li>Clean Architecture</li>
-                    <li>MVVM</li>
-                    <li>MVP</li>
-                    <li>Airship</li>
-                    <li>REST</li>
-                    <li>WebSockets</li>
-                    <li>Git</li>
-                    <li>PlayStore</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- project 2 modal -->
-        <div class="popup-modal fixed-top" data-target="p-2">
-          <div class="popup-modal__backdrop"></div>
-
-          <div class="popup-modal__content">
-            <button class="popup-modal__close">
-              <i class="fas fa-times"></i>
-            </button>
-
-            <div
-              class="popup-modal_content_container d-flex align-items-center flex-md-row flex-column"
-            >
-              <div class="popup-modal_content_left overflow-hidden">
-                <div class="swiper mySwiper" style="height: 100%">
-                  <!-- you can simple added dynamic number of slider with videos and photos by coping the swiper-slide div and -->
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100"
-                        src="./assets/img/frotcom/portfolio-1.png"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-two need-resize"
-                        src="./assets/img/frotcom/1.jpg"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-two need-resize"
-                        src="./assets/img/frotcom/2.jpg"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-two need-resize"
-                        src="./assets/img/frotcom/3.jpg"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-two need-resize"
-                        src="./assets/img/frotcom/4.jpg"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-two need-resize"
-                        src="./assets/img/frotcom/5.jpg"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-two need-resize"
-                        src="./assets/img/frotcom/6.jpg"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded slider-image-three need-resize"
-                        src="./assets/img/frotcom/7.jpg"
-                        alt=""
-                      />
-                    </div>
-                  </div>
-                  <div class="swiper-button-next"></div>
-                  <div class="swiper-button-prev"></div>
-                  <div class="swiper-pagination"></div>
-                </div>
-              </div>
-              <div
-                class="popup-modal_content_right d-flex align-items-center flex-column p-md-5 p-3"
-              >
-                <!-- you can add photos, images, badges, text whatever you want, and you can style them as well :) -->
-                <h1 class="popup-modal-heading">Frotcom - Intelligent Fleets</h1>
-                <p class="popup-modal_paragraph">
-                  I was part of the team responsible for all the design,
-                  architecture, development, and testing of every mobile
-                  application.
-                </p>
-                <p>
-                  I built pipelines on Jenkins to streamline the app deployment
-                  process and successfully migrated the codebase from Java to
-                  Kotlin, resulting in increased productivity and
-                  maintainability.
-                </p>
-
-                <p>
-                  I added unit and UI tests to ensure app stability and
-                  robustness and planned the migration from the MVP
-                  (Model-View-Presenter) to MVVM (Model-View-ViewModel)
-                  architecture, improving app performance and reducing
-                  complexity.
-                </p>
-                <p>
-                  I preemptively planned for migrations to the latest Android
-                  versions, ensuring the apps were up-to-date with the latest
-                  features and security updates.
-                </p>
-                <p>
-                  I led the way in achieving zero memory leaks, improving app
-                  performance and stability, and served as the tech lead for the
-                  mobile application development team, guiding and mentoring
-                  team members to achieve their best work.
-                </p>
-                <p>
-                  I also helped with the development of the iOS app when needed,
-                  showcasing my versatility and adaptability in a fast-paced
-                  environment.
-                </p>
-                <p>
-                  Overall, my contributions as a tech lead and team member
-                  resulted in the successful and efficient development of
-                  high-quality mobile applications, and my flexibility in
-                  helping with the iOS app demonstrated my willingness to go
-                  above and beyond for the team's success.
-                </p>
-
-                <div style="width: 100%">
-                  <h2>Fleet manager</h2>
-                </div>
-                <div>
-                  <a
-                    target="_blank"
-                    href="https://play.google.com/store/apps/details?id=com.frotcom.fleetmanager"
-                  >
-                    <img
-                      alt="Get it on Google Play"
-                      src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-                      width="200"
-                    />
-                  </a>
-                </div>
-
-                <div style="width: 100%">
-                  <h2>Driver app</h2>
-                </div>
-                <div>
-                  <a
-                    target="_blank"
-                    href="https://play.google.com/store/apps/details?id=com.frotcom.driverapp"
-                  >
-                    <img
-                      alt="Get it on Google Play"
-                      src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png"
-                      width="200"
-                    />
-                  </a>
-                </div>
-
-                <!-- ul items -->
-                <div style="width: 100%">
-                  <h2>Technologies I used to build the project</h2>
-                  <ul>
-                    <li>Kotlin</li>
-                    <li>Java</li>
-                    <li>Swift</li>
-                    <li>MVP</li>
-                    <li>MVVM</li>
-                    <li>XML</li>
-                    <li>Realm</li>
-                    <li>JUnit</li>
-                    <li>Espresso</li>
-                    <li>Mockito</li>
-                    <li>Firebase Notifications</li>
-                    <li>Retrofit</li>
-                    <li>Google API's</li>
-                    <li>Leak Canary</li>
-                    <li>Jenkins</li>
-                    <li>Sonarqube</li>
-                    <li>REST</li>
-                    <li>WebSockets</li>
-                    <li>SignalR</li>
-                    <li>Git</li>
-                    <li>PlayStore</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- project 3 modal -->
-        <div class="popup-modal fixed-top" data-target="p-3">
-          <div class="popup-modal__backdrop"></div>
-
-          <div class="popup-modal__content">
-            <button class="popup-modal__close">
-              <i class="fas fa-times"></i>
-            </button>
-
-            <div
-              class="popup-modal_content_container d-flex align-items-center flex-md-row flex-column"
-            >
-              <div class="popup-modal_content_left overflow-hidden">
-                <div class="swiper mySwiper" style="height: 100%">
-                  <!-- you can simple added dynamic number of slider with videos and photos by coping the swiper-slide div and -->
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100"
-                        src="./assets/img/laredoute/portfolio-2.png"
-                        alt=""
-                      />
-                    </div>
-                  </div>
-                  <div class="swiper-button-next"></div>
-                  <div class="swiper-button-prev"></div>
-                  <div class="swiper-pagination"></div>
-                </div>
-              </div>
-              <div
-                class="popup-modal_content_right d-flex align-items-center flex-column p-md-5 p-3"
-              >
-                <!-- you can add photos, images, badges, text whatever you want, and you can style them as well :) -->
-                <h1 class="popup-modal-heading">La Redoute</h1>
-                <p class="popup-modal_paragraph">
-                  I have experience in modernizing legacy systems and updating
-                  outdated procedures to new web services.
-                </p>
-                <p>
-                  I successfully updated and maintained COBOL programs that were
-                  older than me, and contributed to modernizing the company's
-                  infrastructure using the Elastic Stack.
-                </p>
-                <p>
-                  My main objective was to build Java applications, including
-                  Spring Batches and Web Services (REST, SOAP), to replace old
-                  procedures in the AS400. I utilized various technologies such
-                  as Java 7, Java 8, Spring Framework, JUnit, Mockito, SOAP
-                  Web Services, REST Web Services, Elastic Stack, SQL (DB2,
-                  PostgreSQL, Oracle), and AS400 (COBOL) to achieve these goals.
-                </p>
-
-                <!-- ul items -->
-                <div style="width: 100%">
-                  <h2>Technologies I used to build the project</h2>
-                  <ul>
-                    <li>AS400 (COBOL)</li>
-                    <li>Java</li>
-                    <li>Spring</li>
-                    <li>JUnit</li>
-                    <li>Mockito</li>
-                    <li>SOAP WebServices</li>
-                    <li>REST WebServices</li>
-                    <li>Elastic Stack</li>
-                    <li>SQL</li>
-                    <li>DB2</li>
-                    <li>Oracle</li>
-                    <li>PostgreSql</li>
-                    <li>SVN</li>
-                    <li>Git</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- project 4 modal -->
-        <div class="popup-modal fixed-top" data-target="p-4">
-          <div class="popup-modal__backdrop"></div>
-
-          <div class="popup-modal__content">
-            <button class="popup-modal__close">
-              <i class="fas fa-times"></i>
-            </button>
-
-            <div
-              class="popup-modal_content_container d-flex align-items-center flex-md-row flex-column"
-            >
-              <div class="popup-modal_content_left overflow-hidden">
-                <div class="swiper mySwiper" style="height: 100%">
-                  <!-- you can simple added dynamic number of slider with videos and photos by coping the swiper-slide div and -->
-                  <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                      <img
-                        class="img-fluid rounded w-100"
-                        src="./assets/img/youship/portfolio-3.png"
-                        alt=""
-                      />
-                    </div>
-                    <div class="swiper-slide">
-                      <video
-                        poster="./assets/img/youship/portfolio-3.png"
-                        preload="metadata"
-                        controls
-                        autoplay
-                        muted
-                        loop
-                        src="./assets/video/youship.mp4#t=0.1"
-                        type="video/mp4"
-                      ></video>
-                    </div>
-                  </div>
-                  <div class="swiper-button-next"></div>
-                  <div class="swiper-button-prev"></div>
-                  <div class="swiper-pagination"></div>
-                </div>
-              </div>
-              <div
-                class="popup-modal_content_right d-flex align-items-center flex-column p-md-5 p-3"
-              >
-                <!-- you can add photos, images, badges, text whatever you want, and you can style them as well :) -->
-                <h1 class="popup-modal-heading">YouShip</h1>
-                <p class="popup-modal_paragraph">
-                  I was responsible for extending the main mobile application to
-                  the Wearable device, as part of a crowdsource delivery
-                  solution.
-                </p>
-                <p>
-                  Specifically, I developed the Android Wear application from
-                  scratch, using MVP architecture, the Message API, Google Maps
-                  API, Wearable Listener Service, Broadcast Receiver, Fragments,
-                  Push Notifications, REST API, and Multi Language design for
-                  multiple screens.
-                </p>
-                <p>
-                  As the sole manager of the entire native Android Wear
-                  application lifecycle, I ensured that the application met all
-                  requirements and was completed efficiently and effectively.
-                </p>
-
-                <!-- ul items -->
-                <div style="width: 100%">
-                  <h2>Technologies I used to build the project</h2>
-                  <ul>
-                    <li>Java</li>
-                    <li>MVP</li>
-                    <li>Firebase Cloud Messaging</li>
-                    <li>Google Maps API</li>
-                    <li>Leak Canary</li>
-                    <li>Wearable API's</li>
-                    <li>Broadcast Receiver</li>
-                    <li>Fragments</li>
-                    <li>REST</li>
-                    <li>Notifications</li>
-                    <li>Multi Language</li>
-                    <li>Multiple Screen Types</li>
-                    <li>Git</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Portfolio End -->
+    </section>
+    <!-- Experience End -->
 
     <!-- Apps Start -->
-    <div class="container-fluid pt-5 pb-3" id="apps">
+    <section class="block" id="apps" aria-labelledby="apps-title">
       <div class="container">
-        <div class="text-center mb-4">
-          <h2 class="apps-title">My apps</h2>
-          <p class="apps-sub">12 free Android apps by Keep It Simple Studios. No accounts.</p>
-        </div>
+        <header class="ghost-head rv">
+          <span class="ghost" aria-hidden="true">Apps</span>
+          <h2 id="apps-title">My apps</h2>
+          <p>12 free Android apps by Keep It Simple Studios. No accounts.</p>
+        </header>
         <div class="app-chips" id="app-chips" role="group" aria-label="Filter apps">
-            <button type="button" class="app-chip active" data-filter="all">All (12)</button>
-            <button type="button" class="app-chip" data-filter="tools">Tools</button>
-            <button type="button" class="app-chip" data-filter="games">Games and fun</button>
-            <button type="button" class="app-chip" data-filter="life">Money and study</button>
+            <button type="button" class="app-chip active" data-filter="all" aria-pressed="true">All (12)</button>
+            <button type="button" class="app-chip" data-filter="tools" aria-pressed="false">Tools</button>
+            <button type="button" class="app-chip" data-filter="games" aria-pressed="false">Games and fun</button>
+            <button type="button" class="app-chip" data-filter="life" aria-pressed="false">Money and study</button>
         </div>
         <div class="row" id="app-grid">
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="signalhunter-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="signalhunter-icon-192.png" alt="Signal Hunter icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Signal Hunter</h3>
-                <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>Find lost earbuds with a hot and cold hunt.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="signalhunter.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.signalhunter" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
           <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
             <div class="app-card">
               <div class="app-top">
-                <div class="app-cover"><img src="mazecube-cover.png" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="mazecube-icon-192.png" alt="Maze Cube icon" loading="lazy" width="56" height="56">
+                <div class="app-cover app-cover-sign" aria-hidden="true"><span>Make some noise!</span></div>
+                <img class="app-icon" src="bigsign-icon-192.png" alt="Big Sign icon" loading="lazy" width="56" height="56">
               </div>
               <div class="app-body">
-                <h3>Maze Cube</h3>
+                <h3>Big Sign</h3>
                 <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>Roll the ball through mazes on a 3D cube.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="mazecube.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.mazecube" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="life">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="moneymanager-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="moneymanager-icon-120.png" alt="Money Manager icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Money Manager</h3>
-                <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>Offline expense tracker and budget planner.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="moneymanager.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.moneymanager" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="life">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="smartstudy-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="smartstudy-icon-192.png" alt="Smart Study icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Smart Study</h3>
-                <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>Flashcards and quizzes with spaced repetition.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="smartstudy.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.smartstudy" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="morsetorch-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="morsetorch-icon-192.png" alt="Morse Torch icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Morse Torch</h3>
-                <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>Flashlight and Morse code translator.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="morsetorch.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.morsetorch" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="tallycounter-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="tallycounter-icon-192.png" alt="Tally Counter icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Tally Counter</h3>
-                <div class="app-tags"><span class="app-tag">Android · Wear OS</span></div>
-                <p>A simple click counter with widgets and history.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="tallycounter.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.tallycounter" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="rowly-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="rowly-icon-192.png" alt="Rowly icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Rowly</h3>
-                <div class="app-tags"><span class="app-tag">Android · Wear OS</span></div>
-                <p>Row and stitch counter for knitting and crochet.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="rowly.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.rowly" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover"><img src="round-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="round-icon-192.png" alt="Round icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Round</h3>
-                <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>50 offline games for 2 players. No internet.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="round.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.navalbattle.app" target="_blank" rel="noopener">Google Play</a></div>
+                <p>Turn your phone into a scrolling LED banner.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="bigsign.html" aria-label="Details about Big Sign">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.bigsign" target="_blank" rel="noopener" aria-label="Google Play page of Big Sign">Google Play</a></div>
               </div>
             </div>
           </div>
@@ -1024,35 +259,7 @@
                 <h3>Couch Clash</h3>
                 <div class="app-tags"><span class="app-tag">Android TV · Android</span></div>
                 <p>25 party games on Android TV. Phones are controllers.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="couchclash.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.couchclash" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover app-cover-sign" aria-hidden="true"><span>Make some noise!</span></div>
-                <img class="app-icon" src="bigsign-icon-192.png" alt="Big Sign icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Big Sign</h3>
-                <div class="app-tags"><span class="app-tag">Android</span></div>
-                <p>Turn your phone into a scrolling LED banner.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="bigsign.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.bigsign" target="_blank" rel="noopener">Google Play</a></div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
-            <div class="app-card">
-              <div class="app-top">
-                <div class="app-cover app-cover-white"><img src="assets/img/healthybattery/portfolio-5.png" alt="" loading="lazy" width="1024" height="500"></div>
-                <img class="app-icon" src="assets/img/healthybattery/portfolio-5.png" alt="Healthy Battery icon" loading="lazy" width="56" height="56">
-              </div>
-              <div class="app-body">
-                <h3>Healthy Battery</h3>
-                <div class="app-tags"><span class="app-tag">Android</span><span class="app-tag app-tag-warn">Ends in 2027</span></div>
-                <p>Battery tips to help your phone last longer.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="https://play.google.com/store/apps/details?id=com.keepitsimplestudios.healthybattery" target="_blank" rel="noopener">Google Play</a></div>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="couchclash.html" aria-label="Details about Couch Clash">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.couchclash" target="_blank" rel="noopener" aria-label="Google Play page of Couch Clash">Google Play</a></div>
               </div>
             </div>
           </div>
@@ -1066,37 +273,152 @@
                 <h3>Crux: One Finger Climber</h3>
                 <div class="app-tags"><span class="app-tag">Android</span><span class="app-tag app-tag-new">In review</span></div>
                 <p>Climb an endless wall with one finger. Dodge rocks, grab coins, beat your best.</p>
-                <div class="app-btns"><a class="app-btn app-btn-pri" href="crux.html">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.crux" target="_blank" rel="noopener">Google Play</a></div>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="crux.html" aria-label="Details about Crux: One Finger Climber">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.crux" target="_blank" rel="noopener" aria-label="Google Play page of Crux: One Finger Climber">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover app-cover-white"><img src="assets/img/healthybattery/portfolio-5.png" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="assets/img/healthybattery/portfolio-5.png" alt="Healthy Battery icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Healthy Battery</h3>
+                <div class="app-tags"><span class="app-tag">Android</span><span class="app-tag app-tag-warn">Ends in 2027</span></div>
+                <p>Battery tips to help your phone last longer.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="https://play.google.com/store/apps/details?id=com.keepitsimplestudios.healthybattery" target="_blank" rel="noopener" aria-label="Google Play page of Healthy Battery">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="mazecube-cover.png" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="mazecube-icon-192.png" alt="Maze Cube icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Maze Cube</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Roll the ball through mazes on a 3D cube.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="mazecube.html" aria-label="Details about Maze Cube">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.mazecube" target="_blank" rel="noopener" aria-label="Google Play page of Maze Cube">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="life">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="moneymanager-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="moneymanager-icon-120.png" alt="Money Manager icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Money Manager</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Offline expense tracker and budget planner.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="moneymanager.html" aria-label="Details about Money Manager">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.moneymanager" target="_blank" rel="noopener" aria-label="Google Play page of Money Manager">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="morsetorch-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="morsetorch-icon-192.png" alt="Morse Torch icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Morse Torch</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Flashlight and Morse code translator.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="morsetorch.html" aria-label="Details about Morse Torch">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.morsetorch" target="_blank" rel="noopener" aria-label="Google Play page of Morse Torch">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="games">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="round-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="round-icon-192.png" alt="Round icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Round</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>50 offline games for 2 players. No internet.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="round.html" aria-label="Details about Round">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.navalbattle.app" target="_blank" rel="noopener" aria-label="Google Play page of Round">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="rowly-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="rowly-icon-192.png" alt="Rowly icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Rowly</h3>
+                <div class="app-tags"><span class="app-tag">Android · Wear OS</span></div>
+                <p>Row and stitch counter for knitting and crochet.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="rowly.html" aria-label="Details about Rowly">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.rowly" target="_blank" rel="noopener" aria-label="Google Play page of Rowly">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="signalhunter-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="signalhunter-icon-192.png" alt="Signal Hunter icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Signal Hunter</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Find lost earbuds with a hot and cold hunt.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="signalhunter.html" aria-label="Details about Signal Hunter">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.signalhunter" target="_blank" rel="noopener" aria-label="Google Play page of Signal Hunter">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="life">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="smartstudy-cover.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="smartstudy-icon-192.png" alt="Smart Study icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Smart Study</h3>
+                <div class="app-tags"><span class="app-tag">Android</span></div>
+                <p>Flashcards and quizzes with spaced repetition.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="smartstudy.html" aria-label="Details about Smart Study">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.smartstudy" target="_blank" rel="noopener" aria-label="Google Play page of Smart Study">Google Play</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 mb-4 app-item" data-cat="tools">
+            <div class="app-card">
+              <div class="app-top">
+                <div class="app-cover"><img src="tallycounter-feature.jpg" alt="" loading="lazy" width="1024" height="500"></div>
+                <img class="app-icon" src="tallycounter-icon-192.png" alt="Tally Counter icon" loading="lazy" width="56" height="56">
+              </div>
+              <div class="app-body">
+                <h3>Tally Counter</h3>
+                <div class="app-tags"><span class="app-tag">Android · Wear OS</span></div>
+                <p>A simple click counter with widgets and history.</p>
+                <div class="app-btns"><a class="app-btn app-btn-pri" href="tallycounter.html" aria-label="Details about Tally Counter">Details</a><a class="app-btn app-btn-sec" href="https://play.google.com/store/apps/details?id=com.kiss.tallycounter" target="_blank" rel="noopener" aria-label="Google Play page of Tally Counter">Google Play</a></div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
     <!-- Apps End -->
 
     <!-- Contact Start -->
-    <div class="container-fluid py-5" id="contact">
+    <section class="block band" id="contact" aria-labelledby="contact-title">
       <div class="container">
-        <div
-          class="position-relative d-flex align-items-center justify-content-center"
-        >
-          <h1
-            class="display-1 text-uppercase text-stroke"
-            style="--stroke-color: #dee2e6; --stroke-fill: #ffffff; --stroke-filter: url(#text-dilate-1)"
-          >
-            <span class="text-stroke-bg" aria-hidden="true">Contact</span>
-            <span class="text-stroke-fg">Contact</span>
-          </h1>
-          <h1 class="position-absolute text-uppercase text-primary">
-            Contact Me
-          </h1>
+        <div class="cta rv">
+          <h2 id="contact-title">Let's build something together</h2>
+          <p>Have a project or a question? Send me a message.</p>
+          <a class="pill pill-light" href="#contactForm">Send a message</a>
+          <a class="pill pill-ghost" href="https://www.linkedin.com/in/nunopontes/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="contact-form text-center">
-              <div id="success"></div>
-              <form
+        <div class="contact-form">
+          <form
                 name="sentMessage"
                 id="contactForm"
                 action="https://formspree.io/f/mzbqaaya"
@@ -1104,24 +426,24 @@
               >
                 <div class="form-row">
                   <div class="control-group col-sm-6">
+                    <label for="name">Your name</label>
                     <input
                       type="text"
                       class="form-control p-4"
-                      id="name"
+                      id="name" autocomplete="name"
                       name="name"
-                      placeholder="Your Name"
                       required="required"
                       data-validation-required-message="Please enter your name"
                     />
                     <p class="help-block text-danger"></p>
                   </div>
                   <div class="control-group col-sm-6">
+                    <label for="email">Your email</label>
                     <input
                       type="email"
                       class="form-control p-4"
-                      id="email"
+                      id="email" autocomplete="email"
                       name="email"
-                      placeholder="Your Email"
                       required="required"
                       data-validation-required-message="Please enter your email"
                     />
@@ -1129,24 +451,24 @@
                   </div>
                 </div>
                 <div class="control-group">
+                  <label for="subject">Subject</label>
                   <input
                     type="text"
                     class="form-control p-4"
                     id="subject"
                     name="subject"
-                    placeholder="Subject"
                     required="required"
                     data-validation-required-message="Please enter a subject"
                   />
                   <p class="help-block text-danger"></p>
                 </div>
                 <div class="control-group">
+                  <label for="message">Message</label>
                   <textarea
                     class="form-control py-3 px-4"
                     rows="5"
                     id="message"
                     name="message"
-                    placeholder="Message"
                     required="required"
                     data-validation-required-message="Please enter your message"
                   ></textarea>
@@ -1154,7 +476,7 @@
                 </div>
                 <div>
                   <button
-                    class="btn btn-outline-primary"
+                    class="pill pill-solid"
                     type="submit"
                     id="sendMessageButton"
                   >
@@ -1162,70 +484,134 @@
                   </button>
                 </div>
               </form>
-            </div>
-          </div>
         </div>
       </div>
-    </div>
+    </section>
     <!-- Contact End -->
+    </main>
 
     <!-- Footer Start -->
-    <div
-      class="container-fluid bg-primary text-white mt-5 py-5 px-sm-3 px-md-5"
-    >
-      <div class="container text-center py-5">
-        <div class="d-flex justify-content-center mb-4">
-          <a
-            class="btn btn-outline-light btn-social mr-2"
-            target="_blank"
-            href="https://www.linkedin.com/in/nunopontes/"
-            ><i class="fab fa-linkedin-in"></i
-          ></a>
-          <a
-            class="btn btn-outline-light btn-social mr-2"
-            target="_blank"
-            href="https://play.google.com/store/apps/developer?id=Keep+It+Simple+Studios"
-            ><i class="fab fa-android"></i
-          ></a>
-          <a
-            class="btn btn-outline-light btn-social mr-2"
-            target="_blank"
-            href="https://github.com/NunoPontes"
-            ><i class="fab fa-github"></i
-          ></a>
-        </div>
-        <p>
-          Copyright
-          <script>
-            document.write(new Date().getFullYear());
-          </script>
-          &copy;
-        </p>
+    <footer class="site-foot">
+      <div class="socials">
+            <a href="https://www.linkedin.com/in/nunopontes/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+            <a href="https://play.google.com/store/apps/developer?id=Keep+It+Simple+Studios" target="_blank" rel="noopener" aria-label="Google Play"><i class="fab fa-google-play" aria-hidden="true"></i></a>
+            <a href="https://github.com/NunoPontes" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
       </div>
-    </div>
+      <p>Copyright <script>document.write(new Date().getFullYear());</script> &copy; Nuno Pontes</p>
+    </footer>
     <!-- Footer End -->
 
-    <!-- Scroll to Bottom -->
-    <i class="fa fa-2x fa-angle-down text-white scroll-to-bottom"></i>
-
     <!-- Back to Top -->
-    <a href="#" class="btn btn-outline-dark px-0 back-to-top"
-      ><i class="fa fa-angle-double-up"></i
-    ></a>
+    <a href="#home" class="to-top" aria-label="Back to top"><i class="fas fa-angle-up" aria-hidden="true"></i></a>
 
-    <!-- JavaScript Libraries -->
-    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
-    <script src="lib/typed/typed.min.js"></script>
-    <script src="lib/easing/easing.min.js"></script>
-    <script src="lib/waypoints/waypoints.min.js"></script>
-    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
-    <script src="lib/isotope/isotope.pkgd.min.js"></script>
+    <!-- Project popups -->
+    <dialog class="project" id="p-1" aria-labelledby="p-1-title">
+      <div class="project-head">
+        <img src="assets/img/vmlapps/vmlapps.png" alt="" width="52" height="52" loading="lazy">
+        <div>
+          <h2 id="p-1-title">VML Apps</h2>
+          <p>Senior Android Engineer · Sep 2022 to Jun 2024</p>
+        </div>
+        <form method="dialog"><button class="project-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="project-body">
+        <p class="project-intro">Enterprise mobile apps for an airline and for utility companies.</p>
+        <h3>What I did</h3>
+        <ul class="project-list">
+          <li>Improved an airline app by fixing critical bugs and adding new features, which led to a decrease in support contacts.</li>
+          <li>Pitched an enterprise solution and secured a $500k mobile application project.</li>
+          <li>Created a proof of concept app that was featured in a TV commercial.</li>
+          <li>Developed 4 apps for utility companies, each one made for their needs.</li>
+        </ul>
+        <h3>Technologies</h3>
+        <ul class="project-tech"><li>Kotlin</li><li>Java</li><li>React Native</li><li>JavaScript</li><li>TypeScript</li><li>Compose</li><li>Clean Architecture</li><li>MVVM</li><li>MVP</li><li>Airship</li><li>REST</li><li>WebSockets</li><li>Git</li><li>Play Store</li></ul>
+      </div>
+    </dialog>
+    <dialog class="project" id="p-2" aria-labelledby="p-2-title">
+      <div class="project-head">
+        <img src="assets/img/frotcom/portfolio-1.png" alt="" width="52" height="52" loading="lazy">
+        <div>
+          <h2 id="p-2-title">Frotcom · Intelligent Fleets</h2>
+          <p>Software Developer, then Mobile Tech Lead · Feb 2019 to Sep 2022</p>
+        </div>
+        <form method="dialog"><button class="project-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="project-body">
+        <p class="project-intro">Part of the team responsible for the design, architecture, development and testing of every mobile application.</p>
+        <div class="project-gallery">
+          <div class="gallery-track" tabindex="0" aria-label="Screenshots">
+            <img src="assets/img/frotcom/small/1.jpg" alt="Frotcom app screenshot 1" width="540" height="1200" loading="lazy">
+            <img src="assets/img/frotcom/small/2.jpg" alt="Frotcom app screenshot 2" width="540" height="1200" loading="lazy">
+            <img src="assets/img/frotcom/small/3.jpg" alt="Frotcom app screenshot 3" width="540" height="1200" loading="lazy">
+            <img src="assets/img/frotcom/small/4.jpg" alt="Frotcom app screenshot 4" width="540" height="1200" loading="lazy">
+            <img src="assets/img/frotcom/small/5.jpg" alt="Frotcom app screenshot 5" width="540" height="1200" loading="lazy">
+            <img src="assets/img/frotcom/small/6.jpg" alt="Frotcom app screenshot 6" width="540" height="1200" loading="lazy">
+            <img src="assets/img/frotcom/small/7.jpg" alt="Frotcom app screenshot 7" width="540" height="1200" loading="lazy">
+          </div>
+          <button type="button" class="gallery-btn prev" aria-label="Previous screenshots"><i class="fas fa-angle-left" aria-hidden="true"></i></button>
+          <button type="button" class="gallery-btn next" aria-label="Next screenshots"><i class="fas fa-angle-right" aria-hidden="true"></i></button>
+        </div>
+        <div class="project-links">
+          <a class="pill pill-solid" href="https://play.google.com/store/apps/details?id=com.frotcom.fleetmanager" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Fleet manager</a>
+          <a class="pill pill-solid" href="https://play.google.com/store/apps/details?id=com.frotcom.driverapp" target="_blank" rel="noopener"><i class="fab fa-google-play" aria-hidden="true"></i> Driver app</a>
+        </div>
+        <h3>What I did</h3>
+        <ul class="project-list">
+          <li>Led the mobile team as tech lead, guiding and mentoring team members.</li>
+          <li>Achieved zero memory leaks, which improved app performance and stability.</li>
+          <li>Migrated the codebase from Java to Kotlin and added unit and UI tests.</li>
+          <li>Planned the migration from MVP to MVVM, which reduced complexity.</li>
+          <li>Built Jenkins pipelines to streamline app deployment.</li>
+          <li>Planned early for new Android versions, and helped with the iOS app when needed.</li>
+        </ul>
+        <h3>Technologies</h3>
+        <ul class="project-tech"><li>Kotlin</li><li>Java</li><li>Swift</li><li>MVP</li><li>MVVM</li><li>XML</li><li>Realm</li><li>JUnit</li><li>Espresso</li><li>Mockito</li><li>Firebase Notifications</li><li>Retrofit</li><li>Google APIs</li><li>Leak Canary</li><li>Jenkins</li><li>SonarQube</li><li>REST</li><li>WebSockets</li><li>SignalR</li><li>Git</li><li>Play Store</li></ul>
+      </div>
+    </dialog>
+    <dialog class="project" id="p-3" aria-labelledby="p-3-title">
+      <div class="project-head">
+        <img src="assets/img/laredoute/portfolio-2.png" alt="" width="52" height="52" loading="lazy">
+        <div>
+          <h2 id="p-3-title">La Redoute</h2>
+          <p>Java Developer · Apr 2017 to Feb 2019</p>
+        </div>
+        <form method="dialog"><button class="project-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="project-body">
+        <p class="project-intro">Modernizing legacy systems and moving old procedures to new web services.</p>
+        <h3>What I did</h3>
+        <ul class="project-list">
+          <li>Built Java applications, including Spring batches and REST and SOAP web services, to replace old AS400 procedures.</li>
+          <li>Updated and maintained COBOL programs that were older than me.</li>
+          <li>Helped to modernize the company's infrastructure with the Elastic Stack.</li>
+        </ul>
+        <h3>Technologies</h3>
+        <ul class="project-tech"><li>Java 7 and 8</li><li>Spring</li><li>JUnit</li><li>Mockito</li><li>SOAP</li><li>REST</li><li>Elastic Stack</li><li>SQL</li><li>DB2</li><li>Oracle</li><li>PostgreSQL</li><li>AS400 (COBOL)</li><li>SVN</li><li>Git</li></ul>
+      </div>
+    </dialog>
+    <dialog class="project" id="p-4" aria-labelledby="p-4-title">
+      <div class="project-head">
+        <img src="assets/img/youship/portfolio-3.png" alt="" width="52" height="52" loading="lazy">
+        <div>
+          <h2 id="p-4-title">YouShip</h2>
+          <p>Android Wear Developer · Sep 2016 to Feb 2017</p>
+        </div>
+        <form method="dialog"><button class="project-close" aria-label="Close"><i class="fas fa-times" aria-hidden="true"></i></button></form>
+      </div>
+      <div class="project-body">
+        <p class="project-intro">Extended the main mobile application to wearable devices, as part of a crowdsource delivery solution.</p>
+        <video class="project-video" aria-label="Android Wear app demo, no sound" src="assets/video/youship.mp4#t=0.1" controls muted loop playsinline preload="metadata"></video>
+        <h3>What I did</h3>
+        <ul class="project-list">
+          <li>Developed the Android Wear application from scratch with the MVP architecture.</li>
+          <li>Managed the whole lifecycle of the native Android Wear application on my own.</li>
+          <li>Supported several languages and screen types.</li>
+        </ul>
+        <h3>Technologies</h3>
+        <ul class="project-tech"><li>Java</li><li>MVP</li><li>Message API</li><li>Google Maps API</li><li>Wearable Listener Service</li><li>Broadcast Receiver</li><li>Fragments</li><li>Firebase Cloud Messaging</li><li>Leak Canary</li><li>REST</li><li>Git</li></ul>
+      </div>
+    </dialog>
 
-    <!-- swiper js -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-
-    <!-- Template Javascript -->
     <script src="js/main.js"></script>
   </body>
   <script>

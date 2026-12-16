@@ -1,17 +1,4 @@
 /* Apps section on the home page */
-#apps {
-  scroll-margin-top: 70px;
-}
-.apps-title {
-  font-size: 2.4rem;
-  font-weight: 700;
-  color: #14212b;
-  margin: 0;
-}
-.apps-sub {
-  color: #5b6b77;
-  margin: 6px 0 0;
-}
 .app-chips {
   display: flex;
   flex-wrap: wrap;
@@ -20,9 +7,9 @@
   margin-bottom: 28px;
 }
 .app-chip {
-  border: 1px solid #2596be;
-  color: #2596be;
-  background: #fff;
+  border: 1px solid var(--solid);
+  color: var(--link);
+  background: transparent;
   padding: 7px 18px;
   border-radius: 99px;
   cursor: pointer;
@@ -31,12 +18,12 @@
 }
 .app-chip:hover,
 .app-chip.active {
-  background: #2596be;
+  background: var(--solid);
   color: #fff;
 }
 .app-chip:focus-visible,
 .app-btn:focus-visible {
-  outline: 3px solid #14212b;
+  outline: 3px solid var(--link);
   outline-offset: 2px;
 }
 .app-item.is-hidden {
@@ -47,10 +34,10 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid #e3eaef;
-  border-radius: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
   overflow: hidden;
-  background: #fff;
+  background: var(--card);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .app-card:hover {
@@ -99,7 +86,7 @@
   width: 56px;
   height: 56px;
   border-radius: 14px;
-  border: 3px solid #fff;
+  border: 3px solid var(--card);
   background: #fff;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   object-fit: cover;
@@ -114,11 +101,11 @@
 .app-body h3 {
   margin: 0;
   font-size: 1.25rem;
-  color: #14212b;
+  color: var(--ink);
 }
 .app-body p {
   margin: 0;
-  color: #5b6b77;
+  color: var(--body);
   font-size: 0.95rem;
   flex: 1;
 }
@@ -130,8 +117,8 @@
 }
 .app-tag {
   font-size: 0.75rem;
-  color: #5b6b77;
-  border: 1px solid #e3eaef;
+  color: var(--body);
+  border: 1px solid var(--line);
   border-radius: 6px;
   padding: 1px 8px;
 }
@@ -149,33 +136,33 @@
   flex: 1;
   text-align: center;
   padding: 9px 8px;
-  border-radius: 10px;
+  border-radius: 100px;
   text-decoration: none;
   font-weight: 500;
   font-size: 0.9rem;
 }
 .app-btn-pri {
-  background: #2596be;
+  background: var(--solid);
   color: #fff;
-  border: 1px solid #2596be;
+  border: 1px solid var(--solid);
 }
 .app-btn-pri:hover {
   color: #fff;
-  background: #1c7f9f;
+  background: #15607b;
 }
 .app-btn-sec {
-  color: #2596be;
-  border: 1px solid #2596be;
+  color: var(--link);
+  border: 1px solid var(--link);
 }
 .app-btn-sec:hover {
-  color: #1c7f9f;
-  background: #f1f9fc;
+  color: var(--link);
+  background: var(--band);
   text-decoration: none;
 }
 .app-tag-new {
-  color: #1c7f9f;
-  border-color: #b9dcea;
-  background: #eef8fc;
+  color: var(--link);
+  border-color: var(--line);
+  background: var(--band);
 }
 @media (prefers-reduced-motion: reduce) {
   .app-card,

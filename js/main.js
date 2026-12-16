@@ -1,137 +1,68 @@
-(function ($) {
-  "use strict";
-
-  // Navbar on scrolling
-  $(window).scroll(function () {
-    if ($(this).scrollTop() > 200) {
-      $(".navbar").fadeIn("slow").css("display", "flex");
-    } else {
-      $(".navbar").fadeOut("slow").css("display", "none");
-    }
-  });
-
-  // Smooth scrolling on the navbar links
-  $(".navbar-nav a").on("click", function (event) {
-    if (this.hash !== "") {
-      event.preventDefault();
-
-      $("html, body").animate(
-        {
-          scrollTop: $(this.hash).offset().top - 45,
-        },
-        1500,
-        "easeInOutExpo"
-      );
-
-      if ($(this).parents(".navbar-nav").length) {
-        $(".navbar-nav .active").removeClass("active");
-        $(this).closest("a").addClass("active");
-      }
-    }
-  });
-
-  // Typed Initiate
-  if ($(".typed-text-output").length == 1) {
-    var typed_strings = $(".typed-text").text();
-    var typed = new Typed(".typed-text-output", {
-      strings: typed_strings.split(", "),
-      typeSpeed: 100,
-      backSpeed: 20,
-      smartBackspace: false,
-      loop: true,
-    });
+// Mobile menu
+const navToggle = document.querySelector(".nav-toggle");
+const siteLinks = document.getElementById("site-links");
+function setMenu(open) {
+  siteLinks.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+}
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && siteLinks.classList.contains("open")) {
+    setMenu(false);
+    navToggle.focus();
   }
-
-  // Scroll to Bottom
-  $(window).scroll(function () {
-    if ($(this).scrollTop() > 100) {
-      $(".scroll-to-bottom").fadeOut("slow");
-    } else {
-      $(".scroll-to-bottom").fadeIn("slow");
-    }
-  });
-
-  // Skills
-  $(".skill").waypoint(
-    function () {
-      $(".progress .progress-bar").each(function () {
-        $(this).css("width", $(this).attr("aria-valuenow") + "%");
-      });
-    },
-    { offset: "80%" }
-  );
-
-  // Portfolio isotope and filter
-  var portfolioIsotope = $(".portfolio-container").isotope({
-    itemSelector: ".portfolio-item",
-    layoutMode: "fitRows",
-  });
-  $("#portfolio-flters li").on("click", function () {
-    $("#portfolio-flters li").removeClass("active");
-    $(this).addClass("active");
-
-    portfolioIsotope.isotope({ filter: $(this).data("filter") });
-  });
-
-  // Back to top button
-  $(window).scroll(function () {
-    if ($(this).scrollTop() > 200) {
-      $(".back-to-top").fadeIn("slow");
-    } else {
-      $(".back-to-top").fadeOut("slow");
-    }
-  });
-  $(".back-to-top").click(function () {
-    $("html, body").animate({ scrollTop: 0 }, 1500, "easeInOutExpo");
-    return false;
-  });
-
-  // Testimonials carousel
-  $(".testimonial-carousel").owlCarousel({
-    autoplay: true,
-    smartSpeed: 1500,
-    dots: true,
-    loop: true,
-    items: 1,
-  });
-})(jQuery);
-
-// swiper js functionality
-var swiper = new Swiper(".mySwiper", {
-  slidesPerView: 1,
-  spaceBetween: 30,
-  loop: true,
-  grabCursor: true,
-  pagination: {
-    el: ".swiper-pagination",
-    clickable: true,
-    dynamicBullets: true,
-  },
-  navigation: {
-    nextEl: ".swiper-button-next",
-    prevEl: ".swiper-button-prev",
-  },
+});
+navToggle.addEventListener("click", () => {
+  setMenu(!siteLinks.classList.contains("open"));
+});
+siteLinks.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
 });
 
-// popup functionality here
+// Light and dark mode
+const modeToggle = document.querySelector(".mode-toggle");
+modeToggle.setAttribute("aria-pressed", String(document.documentElement.classList.contains("dark")));
+modeToggle.addEventListener("click", () => {
+  const dark = document.documentElement.classList.toggle("dark");
+  modeToggle.setAttribute("aria-pressed", String(dark));
+  try {
+    localStorage.setItem("theme", dark ? "dark" : "light");
+  } catch (e) {}
+});
 
-const popupPreview = document.querySelector(".modal_preview_container");
-const popupBox = document.querySelectorAll(".popup-modal");
+// Back to top button
+const toTop = document.querySelector(".to-top");
+window.addEventListener(
+  "scroll",
+  () => toTop.classList.toggle("show", window.scrollY > 400),
+  { passive: true }
+);
 
-document
-  .querySelectorAll(".portfolio-container .portfolio-item")
-  .forEach((project) => {
-    project.onclick = () => {
-      let name = project.getAttribute("data-name");
-      popupBox.forEach((popup) => {
-        let target = popup.getAttribute("data-target");
-        if (name == target) {
-          popup.classList.add("active");
-          document.documentElement.style.overflow = "hidden";
-        }
-      });
-    };
-  });
+// Mark the current section in the menu
+const sectionObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      const link = siteLinks.querySelector(`a[href="#${entry.target.id}"]`);
+      if (link) link.classList.toggle("active", entry.isIntersecting);
+    });
+  },
+  { rootMargin: "-45% 0px -54% 0px" }
+);
+document.querySelectorAll("section[id]").forEach((s) => sectionObserver.observe(s));
+
+// Soft reveal on scroll
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("in");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.05 }
+);
+document.querySelectorAll(".rv").forEach((el) => revealObserver.observe(el));
 
 // Apps section: filter chips
 document.querySelectorAll("#app-chips .app-chip").forEach((chip) => {
@@ -139,7 +70,10 @@ document.querySelectorAll("#app-chips .app-chip").forEach((chip) => {
     const filter = chip.getAttribute("data-filter");
     document
       .querySelectorAll("#app-chips .app-chip")
-      .forEach((c) => c.classList.toggle("active", c === chip));
+      .forEach((c) => {
+        c.classList.toggle("active", c === chip);
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
     document.querySelectorAll("#app-grid .app-item").forEach((item) => {
       item.classList.toggle(
         "is-hidden",
@@ -149,29 +83,26 @@ document.querySelectorAll("#app-chips .app-chip").forEach((chip) => {
   });
 });
 
-popupBox.forEach((close) => {
-  close.querySelector(".popup-modal__close").onclick = () => {
-    close.classList.remove("active");
-    document.documentElement.style.overflow = "auto";
-  };
+// Project popups
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+document.querySelectorAll("[data-open-modal]").forEach((button) => {
+  button.addEventListener("click", () => {
+    document.getElementById(button.getAttribute("data-open-modal")).showModal();
+  });
 });
-
-popupBox.forEach((close) => {
-  close.querySelector(".popup-modal__backdrop").onclick = () => {
-    close.classList.remove("active");
-    document.documentElement.style.overflow = "auto";
-  };
-});
-
-// Navbar Collapsed on link click
-const navLinks = document.querySelectorAll(".nav-item");
-const menuToggle = document.getElementById("navbarCollapse");
-const bsCollapse = new bootstrap.Collapse(menuToggle, {
-  toggle: false,
-});
-
-navLinks.forEach((l) => {
-  l.addEventListener("click", () => {
-    bsCollapse.hide();
+document.querySelectorAll("dialog.project").forEach((dialog) => {
+  // A click on the dark area around the popup closes it
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    dialog.querySelectorAll("video").forEach((video) => video.pause());
+  });
+  const track = dialog.querySelector(".gallery-track");
+  dialog.querySelectorAll(".gallery-btn").forEach((button) => {
+    button.addEventListener("click", () => {
+      const direction = button.classList.contains("next") ? 1 : -1;
+      track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: reducedMotion.matches ? "auto" : "smooth" });
+    });
   });
 });
