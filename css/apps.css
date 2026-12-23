@@ -87,7 +87,7 @@
   height: 56px;
   border-radius: 14px;
   border: 3px solid var(--card);
-  background: #fff;
+  background: var(--card);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   object-fit: cover;
 }
