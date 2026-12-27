@@ -15,69 +15,97 @@
   table { border-collapse:collapse; width:100%; margin:.6rem 0; background:var(--card); }
   th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; font-size:.95rem; }
   a { color:var(--accent); overflow-wrap:anywhere; }
-  th, td, a { overflow-wrap:anywhere; }
+  table { table-layout:fixed; } th, td { overflow-wrap:break-word; }
+  th:nth-child(1) { width:21%; } th:nth-child(2) { width:27%; }
+  @media (max-width: 600px) {
+    tr:first-child { display:none; }
+    table, tbody, tr, td { display:block; } tr { border:1px solid var(--line); padding:8px 10px; }
+    td { border:0; padding:2px 0; } td:first-child { font-weight:600; } td:nth-child(2) { color:var(--muted); }
+  }
 </style>
 </head>
 <body>
 <main>
 <h1>Couch Clash – Privacy Policy</h1>
-<p class="muted">Last updated: 2 December 2026</p>
+<p class="muted">Last updated: 27 December 2026</p>
 
 <p>Couch Clash (“the apps”) is a set of party games for the living room. It has 2 Android apps: the TV app, which runs the games, and the phone app, which works as a controller. This policy explains what information the apps use, why, and the choices you have. The apps are provided by Nuno Pontes (“I”, “me”).</p>
+<p>The ads and the subscription described here are part of version 1.4.0 and later. Earlier versions show no ads and sell nothing.</p>
 
 <h2>In short</h2>
 <ul>
   <li>There are no accounts and no cloud game server. The phones and the TV talk to each other directly on your home network.</li>
-  <li>I do not collect your email, contacts, photos, location or microphone data. The apps show no ads and sell nothing.</li>
+  <li>I do not collect your email, contacts, photos, precise location or microphone data.</li>
+  <li>The phone app shows ads from Google AdMob. The TV app shows no ads. The apps do not use the advertising ID of your device.</li>
+  <li>You can buy a subscription that opens every game and removes the ads. Google Play handles the payment. I never see your payment details.</li>
   <li>Anonymous usage statistics are off until you agree. You can change your choice at any time with the “Privacy choices” button.</li>
   <li>Crash reports are sent when an app crashes, so I can fix the problem. They hold no names and no room codes.</li>
 </ul>
 
 <h2>Information that stays on your devices and your home network</h2>
-<p>When you play, the phone sends your game input (for example taps, tilt and touch positions) and your player name and character to the TV. The TV shows the name and the character to the other players. This traffic stays on your local network between your own devices. It does not pass through my servers, and I never receive it.</p>
-<p>Each app saves a few settings in its private storage: your player name, your character, the language, the sound and vibration switches, your privacy choice, the last room you joined and the time when you postponed an update prompt. Removing an app, or clearing its data in Android settings, deletes all of this. If you turn on Android's backup, Google may store a copy of this data in your Google account under your own Google settings.</p>
+<p>When you play, the phone sends your game input (for example taps, tilt and touch positions) and your player name and character to the TV. The phone also tells the TV if it has the subscription and if an ad was watched, so the TV can open the games. The TV shows the name and the character to the other players. This traffic stays on your local network between your own devices. It does not pass through my servers, and I never receive it.</p>
+<p>Each app saves a few settings in its private storage: your player name, your character, the language, the sound and vibration switches, your privacy choice, the last room you joined and the time when you postponed an update prompt. The apps also save when Google Play last confirmed your subscription, how many matches you finished and when the app last asked for a review. The TV app saves which games an ad opened and on which day. The ad library of the phone app saves your answer about ads. Removing an app, or clearing its data in Android settings, deletes all of this. The apps turn off Android's cloud backup, so this data is not copied to your Google account.</p>
 
 <h2>Permissions</h2>
 <ul>
-  <li><strong>Internet and network state:</strong> for the connection between the phones and the TV on your network, for update checks, and for crash reports and statistics.</li>
+  <li><strong>Internet and network state:</strong> for the connection between the phones and the TV on your network, for update checks, for crash reports and statistics, for the subscription and, in the phone app, for ads.</li>
   <li><strong>WiFi state and WiFi multicast:</strong> to find the TV by its room code on your local network and to announce a room from the TV.</li>
   <li><strong>Local network access:</strong> on newer Android versions, to let the apps talk to the other devices in your home.</li>
+  <li><strong>Google Play billing:</strong> to show the prices of the subscription, to start a purchase and to check if you have the subscription.</li>
   <li><strong>Vibration:</strong> for feedback in the games. You can turn it off in the sound settings.</li>
   <li><strong>Motion sensors:</strong> several games use the tilt and aim of the phone as input. Android does not need a permission for this. The readings are only used inside the game and never saved or sent to me.</li>
 </ul>
-<p>The phone app can scan the QR code that the TV shows, to join a room. It uses the scanner of Google Play services, so the app does not ask for the camera permission and never receives a photo or video. The apps do not use your microphone, contacts or location.</p>
+<p>The phone app can scan the QR code that the TV shows, to join a room. It uses the scanner of Google Play services, so the app does not ask for the camera permission and never receives a photo or video. The apps do not use your microphone or contacts, and they do not ask for the location permission.</p>
+
+<h2>Ads in the phone app</h2>
+<p>The phone app shows 2 kinds of ads from Google AdMob:</p>
+<ul>
+  <li>A banner on the join screen.</li>
+  <li>A video or full screen ad that you choose to watch, to open 1 match of a locked game for the room.</li>
+</ul>
+<p>There are no ads during a match and no ads on the TV. A phone with the subscription shows no ads.</p>
+<p>To show ads, measure them and prevent fraud, the ad library of Google collects and shares data with Google and its advertising partners. The table below lists this data. The apps remove the permission for the advertising ID, so the ads do not use that ID. I ask AdMob for ads with a content rating of PG or lower.</p>
+
+<h2>The subscription</h2>
+<p>The subscription is sold and charged by Google Play, under the terms and the privacy policy of Google. The apps receive only the state of the purchase, for example that it is active, and a purchase code from Google Play. They use both on your device to open the games. I do not run a server that stores them. As the seller I can see order records in Google Play, such as an order number, the plan, the price, the date and the country. They do not hold your card details. You can cancel or manage the subscription in Google Play at any time. Removing the apps does not cancel it.</p>
 
 <h2>Information collected by third-party services</h2>
 <p>The apps include the following Google services. They process data as described in their own policies.</p>
 <table>
   <tr><th>Service</th><th>Purpose</th><th>Data</th></tr>
-  <tr><td>Firebase Analytics</td><td>Understand which games are played so the apps can improve. Used only after you agree.</td><td>Anonymous events: which game was chosen, how many players, how long a match lasted and whether it ended, how you joined a room (code, address or QR) and whether it worked, how long you stayed in a room, and how you answered an update prompt. Also an app instance identifier, device model, OS version, app version, whether the app is the TV app or the phone app, and approximate region. Player names, room codes, addresses and anything you type are never sent.</td></tr>
+  <tr><td>Firebase Analytics</td><td>Understand which games are played so the apps can improve. Used only after you agree.</td><td>Anonymous events: which game was chosen, how many players, how long a match lasted and whether it ended, how you joined a room (code, address or QR) and whether it worked, how long you stayed in a room, how you answered an update prompt, and how you used the settings, the characters (only counts, never names), the share and rate buttons, the locked games, the ads and the subscription window (for example that a purchase of the monthly plan was completed). Google Analytics can also record a purchase in the app by itself, with the product and the price. Also an app instance identifier, device model, OS version, app version, whether the app is the TV app or the phone app, and approximate region. Player names, room codes, addresses and anything you type are never sent.</td></tr>
   <tr><td>Firebase Crashlytics</td><td>Find and fix crashes and errors</td><td>Crash and error reports with stack traces, the last lines of the app log, device model, OS version, app version and an installation identifier. The log lines hold no names, room codes or addresses.</td></tr>
   <tr><td>Firebase Remote Config</td><td>Tell the apps when a new version should be installed</td><td>An installation identifier, app version and device information needed to deliver the settings.</td></tr>
+  <tr><td>Google AdMob (phone app only)</td><td>Show ads, measure them and prevent fraud</td><td>IP address (which gives an approximate location), how you use the app and the ads (for example app starts, taps and video views), diagnostic information, device and app information, and identifiers such as the app set ID. The advertising ID is not used.</td></tr>
+  <tr><td>Google consent form (phone app only)</td><td>Ask for and save your choice about ads where the law requires it</td><td>Your choice, and device and app information needed to show the right form.</td></tr>
+  <tr><td>Google Play Billing</td><td>Sell the subscription and check if it is active</td><td>Google Play processes your account, your payment and your purchase. The apps receive only the state of the purchase, its code and the prices.</td></tr>
   <tr><td>Google Play services code scanner</td><td>Scan the QR code of a room</td><td>The scan happens on your phone. The apps receive only the text of the code.</td></tr>
 </table>
-<p>See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a>.</p>
+<p>See <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>, <a href="https://firebase.google.com/support/privacy">Firebase privacy information</a> and <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from apps that use its services</a>.</p>
 
 <h2>Consent and your choices</h2>
 <ul>
   <li>The apps ask once whether you agree to anonymous usage statistics. Until you agree, no analytics event is sent.</li>
   <li>You can open the question again at any time. In the TV app, use “Privacy choices” on the hub. In the phone app, use it on the join screen.</li>
+  <li>In the European Economic Area, the United Kingdom, Switzerland and other places that require it, the phone app shows a consent form from Google before it asks for ads. The form lists the advertising partners. If you do not consent, you may see no ads, or only limited ads that are not based on your interests.</li>
+  <li>Where the form applies, you can change your answer at any time with “Ad choices” on the join screen of the phone app.</li>
+  <li>The choice about statistics and the choice about ads are separate.</li>
   <li>Crash reports do not depend on this choice. They are needed to keep the apps stable and hold no personal content.</li>
   <li>You can reset the identifier that the statistics use by clearing the data of an app, or by removing it.</li>
   <li>Debug builds used for development never send analytics or crash data.</li>
 </ul>
 
 <h2>Retention</h2>
-<p>Analytics and crash data are kept by Google for the periods configured in Firebase (analytics event data is kept for up to 14 months). I do not keep any other copy of personal data.</p>
+<p>Analytics and crash data are kept by Google for the periods configured in Firebase (analytics event data is kept for up to 14 months). Google keeps the data of the ads and the purchases for the periods in its own policies. I do not keep any other copy of personal data, except records that tax law requires me to keep about sales.</p>
 
 <h2>Children</h2>
-<p>Couch Clash is a family party game. The apps do not ask for personal information, and the only data sent to me is anonymous. Child players can use the apps. Analytics need the agreement of the person who sets up the apps. Parents who prefer no statistics can decline in the privacy question. I do not knowingly collect personal information from children.</p>
+<p>The apps are made for people of 13 years and older. They are not directed at children under 13. The apps do not ask for personal information such as an email address or an age. If a younger child plays with the family, an adult should set up the phone, answer the questions about statistics and ads, and stay in control of purchases. Google Play can ask for a password before each purchase. I do not knowingly collect personal information from children. If you think that a child gave me personal information, write to me and I will delete it.</p>
 
 <h2>Security</h2>
 <p>Data sent to Google services travels over encrypted connections. Locally stored data is kept in the private storage of each app. Game traffic stays on your local network. Use a home network that you trust.</p>
 
 <h2>Your rights</h2>
-<p>Depending on where you live (for example under the GDPR or UK GDPR) you may have the right to access, correct or delete your data, to object to or restrict processing, and to withdraw consent. I cannot identify you from the anonymous data the apps collect. The easiest way to use these rights is to withdraw consent in the app and clear the app data. You can also contact me, and you may complain to your local data protection authority.</p>
+<p>Depending on where you live (for example under the GDPR or UK GDPR) you may have the right to access, correct or delete your data, to object to or restrict processing, and to withdraw consent. I cannot identify you from the statistics and crash data that the apps collect. The easiest way to use these rights is to withdraw your consent for statistics and for ads in the app, and to clear the app data. For the data of your Google account and your purchases, use your Google account settings. You can also contact me, and you may complain to your local data protection authority.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the new version will be published at this address with a new “Last updated” date.</p>
