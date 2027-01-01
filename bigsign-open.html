@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Open this sign in Big Sign</title>
+<link rel="icon" href="bigsign-icon-192.png">
+<style>
+  :root { color-scheme: light dark; --bg:#fffdf5; --fg:#16171c; --muted:#555866; --accent:#7a5600; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0b0c10; --fg:#eceef4; --muted:#a6a9b8; --accent:#ffd500; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:480px; margin:0 auto; padding:32px 20px 64px; text-align:center; }
+  h1 { font-size:1.6rem; line-height:1.2; }
+  .muted { color:var(--muted); } a { color:var(--accent); }
+  .play { display:inline-block; background:#ffd500; color:#1a1400; padding:14px 28px; border-radius:999px; font-weight:700; text-decoration:none; }
+</style>
+</head>
+<body>
+<main>
+<p><img src="bigsign-icon-192.png" width="96" height="96" alt="" style="border-radius:20px"></p>
+<div id="sign" hidden>
+<h1>Someone sent you a sign</h1>
+<p><a class="play" id="open" href="#">Open in Big Sign</a></p>
+<p class="muted">Big Sign not installed? <a href="https://play.google.com/store/apps/details?id=com.kiss.bigsign&amp;referrer=utm_source%3Dapp%26utm_medium%3Dsignlink">Get it on Google Play</a>, then open this link again.</p>
+<p class="muted">The sign is inside the link. This page does not send it anywhere.</p>
+</div>
+<div id="none">
+<h1>There is no sign in this link</h1>
+<p><a href="bigsign.html">About Big Sign</a></p>
+</div>
+</main>
+<script>
+  // The sign follows the "#", so it never reaches the server. Only the letters a sign link uses are accepted.
+  function show() {
+    var data = location.hash.slice(1), ok = /^[A-Za-z0-9_-]+$/.test(data);
+    document.getElementById("sign").hidden = !ok;
+    document.getElementById("none").hidden = ok;
+    if (ok) document.getElementById("open").href = /Android/i.test(navigator.userAgent)
+      ? "intent://sign?d=" + data + "#Intent;scheme=bigsign;package=com.kiss.bigsign;S.browser_fallback_url="
+        + encodeURIComponent("https://play.google.com/store/apps/details?id=com.kiss.bigsign") + ";end"
+      : "https://play.google.com/store/apps/details?id=com.kiss.bigsign";
+  }
+  addEventListener("hashchange", show);
+  show();
+</script>
+</body>
+</html>
